@@ -1,0 +1,5105 @@
+{
+  "config": {
+    "markCounts": [
+      1000,
+      10000,
+      100000
+    ],
+    "iterations": 5,
+    "warmupIterations": 2,
+    "interestingRate": 0.1,
+    "interestingPrefix": "interesting.",
+    "noisePrefix": "noise."
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36",
+  "timestamp": "2026-05-26T22:52:35.141Z",
+  "heapMeasurementAvailable": true,
+  "gcExposed": true,
+  "results": [
+    {
+      "approach": "baseline",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.45999999046325685,
+        "min": 0.3999999761581421,
+        "max": 0.5,
+        "p50": 0.5,
+        "p95": 0.5
+      },
+      "harvestMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.45999999046325685,
+        "min": 0.3999999761581421,
+        "max": 0.5,
+        "p50": 0.5,
+        "p95": 0.5
+      },
+      "totalMs": {
+        "mean": 0.45999999046325685,
+        "min": 0.3999999761581421,
+        "max": 0.5,
+        "p50": 0.5,
+        "p95": 0.5
+      },
+      "interestingCount": 0,
+      "heapDeltaBytes": {
+        "mean": 25818,
+        "min": 25754,
+        "max": 26074,
+        "p50": 25754,
+        "p95": 26074
+      },
+      "markBufferEntries": 1000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.5,
+          "totalMs": 0.5,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.3999999761581421,
+          "totalMs": 0.3999999761581421,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.5,
+          "totalMs": 0.5,
+          "interestingCount": 0,
+          "heapDeltaBytes": 26074,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.5,
+          "totalMs": 0.5,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.3999999761581421,
+          "totalMs": 0.3999999761581421,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 1000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.4600000143051147,
+        "min": 0.3999999761581421,
+        "max": 0.5,
+        "p50": 0.5,
+        "p95": 0.5
+      },
+      "harvestMs": {
+        "mean": 0.3200000047683716,
+        "min": 0.10000002384185791,
+        "max": 1.100000023841858,
+        "p50": 0.10000002384185791,
+        "p95": 1.100000023841858
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.7800000190734864,
+        "min": 0.5,
+        "max": 1.600000023841858,
+        "p50": 0.6000000238418579,
+        "p95": 1.600000023841858
+      },
+      "totalMs": {
+        "mean": 0.7800000190734864,
+        "min": 0.5,
+        "max": 1.600000023841858,
+        "p50": 0.6000000238418579,
+        "p95": 1.600000023841858
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 60422.4,
+        "min": 60392,
+        "max": 60436,
+        "p50": 60428,
+        "p95": 60436
+      },
+      "markBufferEntries": 1000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 1.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 1.600000023841858,
+          "totalMs": 1.600000023841858,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60436,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.40000009536743164,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60392,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.5,
+          "totalMs": 0.5,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 1000
+        }
+      ]
+    },
+    {
+      "approach": "observer-unbuffered",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.5200000047683716,
+        "min": 0.40000009536743164,
+        "max": 0.6000000238418579,
+        "p50": 0.5,
+        "p95": 0.6000000238418579
+      },
+      "harvestMs": {
+        "mean": 0.15999996662139893,
+        "min": 0.09999990463256836,
+        "max": 0.20000004768371582,
+        "p50": 0.19999992847442627,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "activeMs": {
+        "mean": 0.6799999713897705,
+        "min": 0.6000000238418579,
+        "max": 0.7000000476837158,
+        "p50": 0.6999999284744263,
+        "p95": 0.7000000476837158
+      },
+      "totalMs": {
+        "mean": 0.6999999761581421,
+        "min": 0.6000000238418579,
+        "max": 0.7999999523162842,
+        "p50": 0.6999999284744263,
+        "p95": 0.7999999523162842
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 61754.4,
+        "min": 60448,
+        "max": 64244,
+        "p50": 60472,
+        "p95": 64244
+      },
+      "markBufferEntries": 1000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.40000009536743164,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60472,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.6999999284744263,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 64244,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 100,
+          "heapDeltaBytes": 63160,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5999999046325684,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 0.6999999284744263,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60448,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.09999990463256836,
+          "deferredMs": 0,
+          "activeMs": 0.6999999284744263,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60448,
+          "markBufferEntries": 1000
+        }
+      ]
+    },
+    {
+      "approach": "observer-buffered",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.07999999523162842,
+        "min": 0,
+        "max": 0.3999999761581421,
+        "p50": 0,
+        "p95": 0.3999999761581421
+      },
+      "markMs": {
+        "mean": 0.6200000286102295,
+        "min": 0.5,
+        "max": 0.7000000476837158,
+        "p50": 0.6000000238418579,
+        "p95": 0.7000000476837158
+      },
+      "harvestMs": {
+        "mean": 0.15999999046325683,
+        "min": 0.10000002384185791,
+        "max": 0.2999999523162842,
+        "p50": 0.10000002384185791,
+        "p95": 0.2999999523162842
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.8600000143051147,
+        "min": 0.6000000238418579,
+        "max": 1.2999999523162842,
+        "p50": 0.8000000715255737,
+        "p95": 1.2999999523162842
+      },
+      "totalMs": {
+        "mean": 0.8600000143051147,
+        "min": 0.6000000238418579,
+        "max": 1.2999999523162842,
+        "p50": 0.8000000715255737,
+        "p95": 1.2999999523162842
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 60503.2,
+        "min": 60420,
+        "max": 60764,
+        "p50": 60444,
+        "p95": 60764
+      },
+      "markBufferEntries": 1000,
+      "rawRuns": [
+        {
+          "setupMs": 0.3999999761581421,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 1.2999999523162842,
+          "totalMs": 1.2999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60764,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60444,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.7000000476837158,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 0.8000000715255737,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60444,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60420,
+          "markBufferEntries": 1000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.7000000476837158,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 0.8000000715255737,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60444,
+          "markBufferEntries": 1000
+        }
+      ]
+    },
+    {
+      "approach": "mark-and-clear-per-mark",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.8200000286102295,
+        "min": 0.7000000476837158,
+        "max": 1,
+        "p50": 0.8000000715255737,
+        "p95": 1
+      },
+      "harvestMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.8200000286102295,
+        "min": 0.7000000476837158,
+        "max": 1,
+        "p50": 0.8000000715255737,
+        "p95": 1
+      },
+      "totalMs": {
+        "mean": 0.8200000286102295,
+        "min": 0.7000000476837158,
+        "max": 1,
+        "p50": 0.8000000715255737,
+        "p95": 1
+      },
+      "interestingCount": 0,
+      "heapDeltaBytes": {
+        "mean": 25730,
+        "min": 25634,
+        "max": 25754,
+        "p50": 25754,
+        "p95": 25754
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.7000000476837158,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.8000000715255737,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 0.8000000715255737,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.8999999761581421,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.8999999761581421,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.7000000476837158,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25754,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 1,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 1,
+          "totalMs": 1,
+          "interestingCount": 0,
+          "heapDeltaBytes": 25634,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.7399999856948852,
+        "min": 0.6000000238418579,
+        "max": 0.8999999761581421,
+        "p50": 0.7000000476837158,
+        "p95": 0.8999999761581421
+      },
+      "harvestMs": {
+        "mean": 0.19999997615814208,
+        "min": 0.10000002384185791,
+        "max": 0.2999999523162842,
+        "p50": 0.19999992847442627,
+        "p95": 0.2999999523162842
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.9399999618530274,
+        "min": 0.7999999523162842,
+        "max": 1.100000023841858,
+        "p50": 0.8999999761581421,
+        "p95": 1.100000023841858
+      },
+      "totalMs": {
+        "mean": 0.9399999618530274,
+        "min": 0.7999999523162842,
+        "max": 1.100000023841858,
+        "p50": 0.8999999761581421,
+        "p95": 1.100000023841858
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 60465.6,
+        "min": 60456,
+        "max": 60480,
+        "p50": 60456,
+        "p95": 60480
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.7999999523162842,
+          "harvestMs": 0.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 1.0999999046325684,
+          "totalMs": 1.0999999046325684,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60456,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.8999999761581421,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0,
+          "activeMs": 1.100000023841858,
+          "totalMs": 1.100000023841858,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60480,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.7000000476837158,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.8999999761581421,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60480,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6999999284744263,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60456,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60456,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "markMs": {
+        "mean": 0.5599999904632569,
+        "min": 0.5,
+        "max": 0.6000000238418579,
+        "p50": 0.5999999046325684,
+        "p95": 0.6000000238418579
+      },
+      "harvestMs": {
+        "mean": 0.14000000953674316,
+        "min": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "p50": 0.10000002384185791,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.7200000047683716,
+        "min": 0.6000000238418579,
+        "max": 0.8999999761581421,
+        "p50": 0.7000000476837158,
+        "p95": 0.8999999761581421
+      },
+      "totalMs": {
+        "mean": 0.7200000047683716,
+        "min": 0.6000000238418579,
+        "max": 0.8999999761581421,
+        "p50": 0.7000000476837158,
+        "p95": 0.8999999761581421
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 60472.8,
+        "min": 60444,
+        "max": 60480,
+        "p50": 60480,
+        "p95": 60480
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60444,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60480,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60480,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5999999046325684,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6999999284744263,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60480,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0.10000002384185791,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.8999999761581421,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60480,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-async",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.019999980926513672,
+        "min": 0,
+        "max": 0.09999990463256836,
+        "p50": 0,
+        "p95": 0.09999990463256836
+      },
+      "markMs": {
+        "mean": 0.4200000286102295,
+        "min": 0.3999999761581421,
+        "max": 0.5,
+        "p50": 0.40000009536743164,
+        "p95": 0.5
+      },
+      "harvestMs": {
+        "mean": 0.06000001430511474,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0.10000002384185791,
+        "p95": 0.10000002384185791
+      },
+      "deferredMs": {
+        "mean": 0.11999998092651368,
+        "min": 0,
+        "max": 0.20000004768371582,
+        "p50": 0.09999990463256836,
+        "p95": 0.20000004768371582
+      },
+      "activeMs": {
+        "mean": 0.5000000238418579,
+        "min": 0.3999999761581421,
+        "max": 0.6000000238418579,
+        "p50": 0.5000001192092896,
+        "p95": 0.6000000238418579
+      },
+      "totalMs": {
+        "mean": 0.6200000047683716,
+        "min": 0.6000000238418579,
+        "max": 0.6999999284744263,
+        "p50": 0.6000000238418579,
+        "p95": 0.6999999284744263
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 61733.6,
+        "min": 61688,
+        "max": 61748,
+        "p50": 61748,
+        "p95": 61748
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61748,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0.09999990463256836,
+          "markMs": 0.40000009536743164,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.09999990463256836,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61736,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0,
+          "deferredMs": 0.20000004768371582,
+          "activeMs": 0.3999999761581421,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61688,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0,
+          "deferredMs": 0.20000004768371582,
+          "activeMs": 0.3999999761581421,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61748,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.40000009536743164,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.09999990463256836,
+          "activeMs": 0.5000001192092896,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61748,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-async-each",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.6000000238418579,
+        "min": 0.40000009536743164,
+        "max": 0.7000000476837158,
+        "p50": 0.6000000238418579,
+        "p95": 0.7000000476837158
+      },
+      "harvestMs": {
+        "mean": 0.16000001430511473,
+        "min": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "p50": 0.19999992847442627,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0.11999995708465576,
+        "min": 0,
+        "max": 0.19999992847442627,
+        "p50": 0.10000002384185791,
+        "p95": 0.19999992847442627
+      },
+      "activeMs": {
+        "mean": 0.7600000381469727,
+        "min": 0.5000001192092896,
+        "max": 0.8999999761581421,
+        "p50": 0.8000000715255737,
+        "p95": 0.8999999761581421
+      },
+      "totalMs": {
+        "mean": 0.8799999952316284,
+        "min": 0.7000000476837158,
+        "max": 1,
+        "p50": 0.8999999761581421,
+        "p95": 1
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 86632,
+        "min": 86468,
+        "max": 87252,
+        "p50": 86480,
+        "p95": 87252
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.40000009536743164,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.5000001192092896,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 100,
+          "heapDeltaBytes": 86480,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 86480,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.7000000476837158,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.8999999761581421,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 86480,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6999999284744263,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 0.8999999761581421,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 87252,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.09999990463256836,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 86468,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-task",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.5400000095367432,
+        "min": 0.5,
+        "max": 0.6000000238418579,
+        "p50": 0.5,
+        "p95": 0.6000000238418579
+      },
+      "harvestMs": {
+        "mean": 0.1,
+        "min": 0.09999990463256836,
+        "max": 0.10000002384185791,
+        "p50": 0.10000002384185791,
+        "p95": 0.10000002384185791
+      },
+      "deferredMs": {
+        "mean": 0.3,
+        "min": 0.20000004768371582,
+        "max": 0.3999999761581421,
+        "p50": 0.2999999523162842,
+        "p95": 0.3999999761581421
+      },
+      "activeMs": {
+        "mean": 0.6400000095367432,
+        "min": 0.6000000238418579,
+        "max": 0.7000000476837158,
+        "p50": 0.6000000238418579,
+        "p95": 0.7000000476837158
+      },
+      "totalMs": {
+        "mean": 0.9400000095367431,
+        "min": 0.8999999761581421,
+        "max": 1,
+        "p50": 0.9000000953674316,
+        "p95": 1
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 61894.4,
+        "min": 61880,
+        "max": 61904,
+        "p50": 61904,
+        "p95": 61904
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.3999999761581421,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61880,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.2999999523162842,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61904,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.30000007152557373,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.9000000953674316,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61904,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.09999990463256836,
+          "deferredMs": 0.20000004768371582,
+          "activeMs": 0.6999999284744263,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61880,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.2999999523162842,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61904,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-idle",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.019999980926513672,
+        "min": 0,
+        "max": 0.09999990463256836,
+        "p50": 0,
+        "p95": 0.09999990463256836
+      },
+      "markMs": {
+        "mean": 0.5,
+        "min": 0.3999999761581421,
+        "max": 0.6000000238418579,
+        "p50": 0.5,
+        "p95": 0.6000000238418579
+      },
+      "harvestMs": {
+        "mean": 0.16000003814697267,
+        "min": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "p50": 0.20000004768371582,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0.25999999046325684,
+        "min": 0.19999992847442627,
+        "max": 0.3999999761581421,
+        "p50": 0.20000004768371582,
+        "p95": 0.3999999761581421
+      },
+      "activeMs": {
+        "mean": 0.6800000190734863,
+        "min": 0.5,
+        "max": 0.8000000715255737,
+        "p50": 0.7000000476837158,
+        "p95": 0.8000000715255737
+      },
+      "totalMs": {
+        "mean": 0.9400000095367431,
+        "min": 0.8999999761581421,
+        "max": 1,
+        "p50": 0.9000000953674316,
+        "p95": 1
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 61916,
+        "min": 61904,
+        "max": 61928,
+        "p50": 61916,
+        "p95": 61928
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.3999999761581421,
+          "activeMs": 0.5,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61928,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0.09999990463256836,
+          "markMs": 0.5,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.20000004768371582,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61904,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.2999999523162842,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61904,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61928,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.20000004768371582,
+          "activeMs": 0.7000000476837158,
+          "totalMs": 0.9000000953674316,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61916,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-posttask",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.039999985694885255,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "markMs": {
+        "mean": 0.5,
+        "min": 0.3999999761581421,
+        "max": 0.6000000238418579,
+        "p50": 0.5,
+        "p95": 0.6000000238418579
+      },
+      "harvestMs": {
+        "mean": 0.12000002861022949,
+        "min": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "p50": 0.10000002384185791,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0.19999995231628417,
+        "min": 0.10000002384185791,
+        "max": 0.2999999523162842,
+        "p50": 0.19999992847442627,
+        "p95": 0.2999999523162842
+      },
+      "activeMs": {
+        "mean": 0.6600000143051148,
+        "min": 0.5,
+        "max": 0.8000000715255737,
+        "p50": 0.6000000238418579,
+        "p95": 0.8000000715255737
+      },
+      "totalMs": {
+        "mean": 0.8599999666213989,
+        "min": 0.6999999284744263,
+        "max": 1.0999999046325684,
+        "p50": 0.7999999523162842,
+        "p95": 1.0999999046325684
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 62152.8,
+        "min": 62136,
+        "max": 62160,
+        "p50": 62160,
+        "p95": 62160
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0.09999990463256836,
+          "markMs": 0.5,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.2999999523162842,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 1.0999999046325684,
+          "interestingCount": 100,
+          "heapDeltaBytes": 62148,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 62136,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0.10000002384185791,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 62160,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.7000000476837158,
+          "interestingCount": 100,
+          "heapDeltaBytes": 62160,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.5,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 62160,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.4,
+        "min": 0.30000007152557373,
+        "max": 0.5,
+        "p50": 0.3999999761581421,
+        "p95": 0.5
+      },
+      "harvestMs": {
+        "mean": 0.16000001430511473,
+        "min": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "p50": 0.19999992847442627,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.5600000143051147,
+        "min": 0.5,
+        "max": 0.6000000238418579,
+        "p50": 0.6000000238418579,
+        "p95": 0.6000000238418579
+      },
+      "totalMs": {
+        "mean": 0.5600000143051147,
+        "min": 0.5,
+        "max": 0.6000000238418579,
+        "p50": 0.6000000238418579,
+        "p95": 0.6000000238418579
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 60415.2,
+        "min": 60392,
+        "max": 60436,
+        "p50": 60428,
+        "p95": 60436
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.5,
+          "totalMs": 0.5,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60436,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.30000007152557373,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.5,
+          "totalMs": 0.5,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60392,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60392,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear-interesting",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.4799999952316284,
+        "min": 0.3999999761581421,
+        "max": 0.5,
+        "p50": 0.5,
+        "p95": 0.5
+      },
+      "harvestMs": {
+        "mean": 0.25999999046325684,
+        "min": 0.19999992847442627,
+        "max": 0.30000007152557373,
+        "p50": 0.2999999523162842,
+        "p95": 0.30000007152557373
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 0.7399999856948852,
+        "min": 0.6000000238418579,
+        "max": 0.8000000715255737,
+        "p50": 0.7999999523162842,
+        "p95": 0.8000000715255737
+      },
+      "totalMs": {
+        "mean": 0.7399999856948852,
+        "min": 0.6000000238418579,
+        "max": 0.8000000715255737,
+        "p50": 0.7999999523162842,
+        "p95": 0.8000000715255737
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 60420,
+        "min": 60404,
+        "max": 60436,
+        "p50": 60428,
+        "p95": 60436
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.30000007152557373,
+          "deferredMs": 0,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 0.8000000715255737,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60436,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60404,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.7999999523162842,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6000000238418579,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60428,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.5,
+          "harvestMs": 0.19999992847442627,
+          "deferredMs": 0,
+          "activeMs": 0.6999999284744263,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 60404,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear-interesting-async",
+      "markCount": 1000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 0.5399999618530273,
+        "min": 0.3999999761581421,
+        "max": 0.6999999284744263,
+        "p50": 0.5999999046325684,
+        "p95": 0.6999999284744263
+      },
+      "harvestMs": {
+        "mean": 0.18000004291534424,
+        "min": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "p50": 0.20000004768371582,
+        "p95": 0.20000004768371582
+      },
+      "deferredMs": {
+        "mean": 0.11999995708465576,
+        "min": 0.09999990463256836,
+        "max": 0.19999992847442627,
+        "p50": 0.10000002384185791,
+        "p95": 0.19999992847442627
+      },
+      "activeMs": {
+        "mean": 0.7200000047683716,
+        "min": 0.6000000238418579,
+        "max": 0.8000000715255737,
+        "p50": 0.7999999523162842,
+        "p95": 0.8000000715255737
+      },
+      "totalMs": {
+        "mean": 0.8399999618530274,
+        "min": 0.6999999284744263,
+        "max": 1,
+        "p50": 0.8999999761581421,
+        "p95": 1
+      },
+      "interestingCount": 100,
+      "heapDeltaBytes": {
+        "mean": 61672.8,
+        "min": 61660,
+        "max": 61684,
+        "p50": 61672,
+        "p95": 61684
+      },
+      "markBufferEntries": 900,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 0.5999999046325684,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61676,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.09999990463256836,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61672,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6000000238418579,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.19999992847442627,
+          "activeMs": 0.8000000715255737,
+          "totalMs": 1,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61684,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.6999999284744263,
+          "harvestMs": 0.10000002384185791,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 0.7999999523162842,
+          "totalMs": 0.8999999761581421,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61660,
+          "markBufferEntries": 900
+        },
+        {
+          "setupMs": 0,
+          "markMs": 0.3999999761581421,
+          "harvestMs": 0.20000004768371582,
+          "deferredMs": 0.09999990463256836,
+          "activeMs": 0.6000000238418579,
+          "totalMs": 0.6999999284744263,
+          "interestingCount": 100,
+          "heapDeltaBytes": 61672,
+          "markBufferEntries": 900
+        }
+      ]
+    },
+    {
+      "approach": "baseline",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.4,
+        "min": 4.300000071525574,
+        "max": 4.5,
+        "p50": 4.399999976158142,
+        "p95": 4.5
+      },
+      "harvestMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 4.4,
+        "min": 4.300000071525574,
+        "max": 4.5,
+        "p50": 4.399999976158142,
+        "p95": 4.5
+      },
+      "totalMs": {
+        "mean": 4.4,
+        "min": 4.300000071525574,
+        "max": 4.5,
+        "p50": 4.399999976158142,
+        "p95": 4.5
+      },
+      "interestingCount": 0,
+      "heapDeltaBytes": {
+        "mean": 265114.8,
+        "min": 265066,
+        "max": 265154,
+        "p50": 265126,
+        "p95": 265154
+      },
+      "markBufferEntries": 10000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.399999976158142,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 4.399999976158142,
+          "totalMs": 4.399999976158142,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265154,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.300000071525574,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 4.300000071525574,
+          "totalMs": 4.300000071525574,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265066,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 4.5,
+          "totalMs": 4.5,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265102,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.399999976158142,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 4.399999976158142,
+          "totalMs": 4.399999976158142,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265126,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.399999976158142,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 4.399999976158142,
+          "totalMs": 4.399999976158142,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265126,
+          "markBufferEntries": 10000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.5,
+        "min": 4.299999952316284,
+        "max": 4.899999976158142,
+        "p50": 4.5,
+        "p95": 4.899999976158142
+      },
+      "harvestMs": {
+        "mean": 1.2,
+        "min": 1.100000023841858,
+        "max": 1.2999999523162842,
+        "p50": 1.2000000476837158,
+        "p95": 1.2999999523162842
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 5.7,
+        "min": 5.400000095367432,
+        "max": 6.199999928474426,
+        "p50": 5.699999928474426,
+        "p95": 6.199999928474426
+      },
+      "totalMs": {
+        "mean": 5.7,
+        "min": 5.400000095367432,
+        "max": 6.199999928474426,
+        "p50": 5.699999928474426,
+        "p95": 6.199999928474426
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 624319.2,
+        "min": 624300,
+        "max": 624336,
+        "p50": 624312,
+        "p95": 624336
+      },
+      "markBufferEntries": 10000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.299999952316284,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 0,
+          "activeMs": 5.5,
+          "totalMs": 5.5,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624336,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.1999999284744263,
+          "deferredMs": 0,
+          "activeMs": 5.699999928474426,
+          "totalMs": 5.699999928474426,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624312,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.899999976158142,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 6.199999928474426,
+          "totalMs": 6.199999928474426,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624312,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 0,
+          "activeMs": 5.700000047683716,
+          "totalMs": 5.700000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624336,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.300000071525574,
+          "harvestMs": 1.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 5.400000095367432,
+          "totalMs": 5.400000095367432,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624300,
+          "markBufferEntries": 10000
+        }
+      ]
+    },
+    {
+      "approach": "observer-unbuffered",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 5.1400000095367435,
+        "min": 4.5,
+        "max": 5.799999952316284,
+        "p50": 5.300000071525574,
+        "p95": 5.799999952316284
+      },
+      "harvestMs": {
+        "mean": 1.4399999618530273,
+        "min": 1.2999999523162842,
+        "max": 1.5999999046325684,
+        "p50": 1.399999976158142,
+        "p95": 1.5999999046325684
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 6.57999997138977,
+        "min": 5.899999976158142,
+        "max": 7.299999952316284,
+        "p50": 6.799999952316284,
+        "p95": 7.299999952316284
+      },
+      "totalMs": {
+        "mean": 6.57999997138977,
+        "min": 5.899999976158142,
+        "max": 7.299999952316284,
+        "p50": 6.799999952316284,
+        "p95": 7.299999952316284
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 624925.6,
+        "min": 624364,
+        "max": 627100,
+        "p50": 624388,
+        "p95": 627100
+      },
+      "markBufferEntries": 10000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.600000023841858,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 6,
+          "totalMs": 6,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 627100,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.799999952316284,
+          "harvestMs": 1.5,
+          "deferredMs": 0,
+          "activeMs": 7.299999952316284,
+          "totalMs": 7.299999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 5.899999976158142,
+          "totalMs": 5.899999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.300000071525574,
+          "harvestMs": 1.5999999046325684,
+          "deferredMs": 0,
+          "activeMs": 6.899999976158142,
+          "totalMs": 6.899999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.5,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 6.799999952316284,
+          "totalMs": 6.799999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624364,
+          "markBufferEntries": 10000
+        }
+      ]
+    },
+    {
+      "approach": "observer-buffered",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.679999947547913,
+        "min": 4.199999928474426,
+        "max": 5.599999904632568,
+        "p50": 4.600000023841858,
+        "p95": 5.599999904632568
+      },
+      "harvestMs": {
+        "mean": 1.2600000381469727,
+        "min": 1.100000023841858,
+        "max": 1.5,
+        "p50": 1.2000000476837158,
+        "p95": 1.5
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 5.939999985694885,
+        "min": 5.399999976158142,
+        "max": 7.099999904632568,
+        "p50": 5.800000071525574,
+        "p95": 7.099999904632568
+      },
+      "totalMs": {
+        "mean": 5.939999985694885,
+        "min": 5.399999976158142,
+        "max": 7.099999904632568,
+        "p50": 5.800000071525574,
+        "p95": 7.099999904632568
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 624380.8,
+        "min": 624352,
+        "max": 624388,
+        "p50": 624388,
+        "p95": 624388
+      },
+      "markBufferEntries": 10000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.299999952316284,
+          "harvestMs": 1.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 5.399999976158142,
+          "totalMs": 5.399999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.600000023841858,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 0,
+          "activeMs": 5.800000071525574,
+          "totalMs": 5.800000071525574,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624352,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.199999928474426,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 0,
+          "activeMs": 5.399999976158142,
+          "totalMs": 5.399999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.699999928474426,
+          "harvestMs": 1.3000000715255737,
+          "deferredMs": 0,
+          "activeMs": 6,
+          "totalMs": 6,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.599999904632568,
+          "harvestMs": 1.5,
+          "deferredMs": 0,
+          "activeMs": 7.099999904632568,
+          "totalMs": 7.099999904632568,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 10000
+        }
+      ]
+    },
+    {
+      "approach": "mark-and-clear-per-mark",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 5.139999985694885,
+        "min": 4.799999952316284,
+        "max": 5.700000047683716,
+        "p50": 5,
+        "p95": 5.700000047683716
+      },
+      "harvestMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "deferredMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "activeMs": {
+        "mean": 5.139999985694885,
+        "min": 4.799999952316284,
+        "max": 5.700000047683716,
+        "p50": 5,
+        "p95": 5.700000047683716
+      },
+      "totalMs": {
+        "mean": 5.159999990463257,
+        "min": 4.799999952316284,
+        "max": 5.700000047683716,
+        "p50": 5.100000023841858,
+        "p95": 5.700000047683716
+      },
+      "interestingCount": 0,
+      "heapDeltaBytes": {
+        "mean": 267439.6,
+        "min": 265126,
+        "max": 272190,
+        "p50": 265190,
+        "p95": 272190
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 5.199999928474426,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 5.199999928474426,
+          "totalMs": 5.199999928474426,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265190,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5,
+          "harvestMs": 0,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 5,
+          "totalMs": 5.100000023841858,
+          "interestingCount": 0,
+          "heapDeltaBytes": 272190,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 5,
+          "totalMs": 5,
+          "interestingCount": 0,
+          "heapDeltaBytes": 269566,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.799999952316284,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 4.799999952316284,
+          "totalMs": 4.799999952316284,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265126,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.700000047683716,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 5.700000047683716,
+          "totalMs": 5.700000047683716,
+          "interestingCount": 0,
+          "heapDeltaBytes": 265126,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 5.340000009536743,
+        "min": 4.800000071525574,
+        "max": 5.799999952316284,
+        "p50": 5.399999976158142,
+        "p95": 5.799999952316284
+      },
+      "harvestMs": {
+        "mean": 1.3400000095367433,
+        "min": 1.1999999284744263,
+        "max": 1.600000023841858,
+        "p50": 1.3000000715255737,
+        "p95": 1.600000023841858
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 6.6800000190734865,
+        "min": 6,
+        "max": 7.399999976158142,
+        "p50": 6.700000047683716,
+        "p95": 7.399999976158142
+      },
+      "totalMs": {
+        "mean": 6.6800000190734865,
+        "min": 6,
+        "max": 7.399999976158142,
+        "p50": 6.700000047683716,
+        "p95": 7.399999976158142
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 633407.2,
+        "min": 624388,
+        "max": 662620,
+        "p50": 624388,
+        "p95": 662620
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 5.5,
+          "harvestMs": 1.3000000715255737,
+          "deferredMs": 0,
+          "activeMs": 6.800000071525574,
+          "totalMs": 6.800000071525574,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 631252,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.799999952316284,
+          "harvestMs": 1.600000023841858,
+          "deferredMs": 0,
+          "activeMs": 7.399999976158142,
+          "totalMs": 7.399999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 662620,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.399999976158142,
+          "harvestMs": 1.3000000715255737,
+          "deferredMs": 0,
+          "activeMs": 6.700000047683716,
+          "totalMs": 6.700000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.200000047683716,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 6.5,
+          "totalMs": 6.5,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.800000071525574,
+          "harvestMs": 1.1999999284744263,
+          "deferredMs": 0,
+          "activeMs": 6,
+          "totalMs": 6,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 9.260000038146973,
+        "min": 8.400000095367432,
+        "max": 10.300000071525574,
+        "p50": 9,
+        "p95": 10.300000071525574
+      },
+      "harvestMs": {
+        "mean": 1.4200000047683716,
+        "min": 1.2999999523162842,
+        "max": 1.600000023841858,
+        "p50": 1.399999976158142,
+        "p95": 1.600000023841858
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 10.680000042915344,
+        "min": 9.700000047683716,
+        "max": 11.700000047683716,
+        "p50": 10.600000023841858,
+        "p95": 11.700000047683716
+      },
+      "totalMs": {
+        "mean": 10.680000042915344,
+        "min": 9.700000047683716,
+        "max": 11.700000047683716,
+        "p50": 10.600000023841858,
+        "p95": 11.700000047683716
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 624412,
+        "min": 624388,
+        "max": 624424,
+        "p50": 624424,
+        "p95": 624424
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 9,
+          "harvestMs": 1.600000023841858,
+          "deferredMs": 0,
+          "activeMs": 10.600000023841858,
+          "totalMs": 10.600000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624424,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 8.400000095367432,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 9.800000071525574,
+          "totalMs": 9.800000071525574,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624424,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 8.400000095367432,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 9.700000047683716,
+          "totalMs": 9.700000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624424,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 10.199999928474426,
+          "harvestMs": 1.4000000953674316,
+          "deferredMs": 0,
+          "activeMs": 11.600000023841858,
+          "totalMs": 11.600000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624388,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 10.300000071525574,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 11.700000047683716,
+          "totalMs": 11.700000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624400,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-async",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.779999995231629,
+        "min": 4.600000023841858,
+        "max": 5,
+        "p50": 4.700000047683716,
+        "p95": 5
+      },
+      "harvestMs": {
+        "mean": 1.2200000047683717,
+        "min": 1.100000023841858,
+        "max": 1.399999976158142,
+        "p50": 1.2000000476837158,
+        "p95": 1.399999976158142
+      },
+      "deferredMs": {
+        "mean": 7.379999995231628,
+        "min": 7.100000023841858,
+        "max": 7.600000023841858,
+        "p50": 7.399999976158142,
+        "p95": 7.600000023841858
+      },
+      "activeMs": {
+        "mean": 6,
+        "min": 5.700000047683716,
+        "max": 6.299999952316284,
+        "p50": 5.900000095367432,
+        "p95": 6.299999952316284
+      },
+      "totalMs": {
+        "mean": 13.379999995231628,
+        "min": 13.200000047683716,
+        "max": 13.899999976158142,
+        "p50": 13.299999952316284,
+        "p95": 13.899999976158142
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 638824,
+        "min": 638800,
+        "max": 638836,
+        "p50": 638836,
+        "p95": 638836
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.899999976158142,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 7.600000023841858,
+          "activeMs": 6.299999952316284,
+          "totalMs": 13.899999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638836,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.699999928474426,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 7.399999976158142,
+          "activeMs": 5.899999976158142,
+          "totalMs": 13.299999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638812,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5,
+          "harvestMs": 1.1999999284744263,
+          "deferredMs": 7.100000023841858,
+          "activeMs": 6.199999928474426,
+          "totalMs": 13.299999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638836,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.600000023841858,
+          "harvestMs": 1.100000023841858,
+          "deferredMs": 7.5,
+          "activeMs": 5.700000047683716,
+          "totalMs": 13.200000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638836,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.700000047683716,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 7.299999952316284,
+          "activeMs": 5.900000095367432,
+          "totalMs": 13.200000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638800,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-async-each",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 5.179999995231628,
+        "min": 4.600000023841858,
+        "max": 5.600000023841858,
+        "p50": 5.200000047683716,
+        "p95": 5.600000023841858
+      },
+      "harvestMs": {
+        "mean": 1.5000000238418578,
+        "min": 1.2000000476837158,
+        "max": 1.8000000715255737,
+        "p50": 1.4000000953674316,
+        "p95": 1.8000000715255737
+      },
+      "deferredMs": {
+        "mean": 8.360000014305115,
+        "min": 8.100000023841858,
+        "max": 9.100000023841858,
+        "p50": 8.199999928474426,
+        "p95": 9.100000023841858
+      },
+      "activeMs": {
+        "mean": 6.6800000190734865,
+        "min": 6.100000023841858,
+        "max": 7.399999976158142,
+        "p50": 6.6000001430511475,
+        "p95": 7.399999976158142
+      },
+      "totalMs": {
+        "mean": 15.0400000333786,
+        "min": 14.200000047683716,
+        "max": 16.5,
+        "p50": 14.800000071525574,
+        "p95": 16.5
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 893798.4,
+        "min": 884388,
+        "max": 931368,
+        "p50": 884400,
+        "p95": 931368
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 5.600000023841858,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 7,
+          "totalMs": 15.100000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 884436,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.599999904632568,
+          "harvestMs": 1.8000000715255737,
+          "deferredMs": 9.100000023841858,
+          "activeMs": 7.399999976158142,
+          "totalMs": 16.5,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 931368,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.899999976158142,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 6.100000023841858,
+          "totalMs": 14.200000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 884400,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.200000047683716,
+          "harvestMs": 1.4000000953674316,
+          "deferredMs": 8.199999928474426,
+          "activeMs": 6.6000001430511475,
+          "totalMs": 14.800000071525574,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 884400,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.600000023841858,
+          "harvestMs": 1.6999999284744263,
+          "deferredMs": 8.300000071525574,
+          "activeMs": 6.299999952316284,
+          "totalMs": 14.600000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 884388,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-task",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.019999980926513672,
+        "min": 0,
+        "max": 0.09999990463256836,
+        "p50": 0,
+        "p95": 0.09999990463256836
+      },
+      "markMs": {
+        "mean": 4.979999995231628,
+        "min": 4.700000047683716,
+        "max": 5.299999952316284,
+        "p50": 5,
+        "p95": 5.299999952316284
+      },
+      "harvestMs": {
+        "mean": 1.3400000095367433,
+        "min": 1.2000000476837158,
+        "max": 1.600000023841858,
+        "p50": 1.2999999523162842,
+        "p95": 1.600000023841858
+      },
+      "deferredMs": {
+        "mean": 8.22000002861023,
+        "min": 7.899999976158142,
+        "max": 8.800000071525574,
+        "p50": 8.100000023841858,
+        "p95": 8.800000071525574
+      },
+      "activeMs": {
+        "mean": 6.339999985694885,
+        "min": 6,
+        "max": 6.600000023841858,
+        "p50": 6.299999952316284,
+        "p95": 6.600000023841858
+      },
+      "totalMs": {
+        "mean": 14.560000014305114,
+        "min": 13.899999976158142,
+        "max": 15,
+        "p50": 14.700000047683716,
+        "p95": 15
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 638992,
+        "min": 638992,
+        "max": 638992,
+        "p50": 638992,
+        "p95": 638992
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 5.299999952316284,
+          "harvestMs": 1.3000000715255737,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 6.600000023841858,
+          "totalMs": 14.700000047683716,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638992,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.899999976158142,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 8.800000071525574,
+          "activeMs": 6.199999928474426,
+          "totalMs": 15,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638992,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5,
+          "harvestMs": 1.600000023841858,
+          "deferredMs": 8.300000071525574,
+          "activeMs": 6.600000023841858,
+          "totalMs": 14.900000095367432,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638992,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 8,
+          "activeMs": 6.299999952316284,
+          "totalMs": 14.299999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638992,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0.09999990463256836,
+          "markMs": 4.700000047683716,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 7.899999976158142,
+          "activeMs": 6,
+          "totalMs": 13.899999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638992,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-idle",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.820000028610229,
+        "min": 4.600000023841858,
+        "max": 5.100000023841858,
+        "p50": 4.800000071525574,
+        "p95": 5.100000023841858
+      },
+      "harvestMs": {
+        "mean": 1.2199999809265136,
+        "min": 1.100000023841858,
+        "max": 1.399999976158142,
+        "p50": 1.1999999284744263,
+        "p95": 1.399999976158142
+      },
+      "deferredMs": {
+        "mean": 8.159999990463257,
+        "min": 8,
+        "max": 8.399999976158142,
+        "p50": 8.100000023841858,
+        "p95": 8.399999976158142
+      },
+      "activeMs": {
+        "mean": 6.040000009536743,
+        "min": 5.700000047683716,
+        "max": 6.5,
+        "p50": 6,
+        "p95": 6.5
+      },
+      "totalMs": {
+        "mean": 14.2,
+        "min": 13.899999976158142,
+        "max": 14.600000023841858,
+        "p50": 14.100000023841858,
+        "p95": 14.600000023841858
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 639016,
+        "min": 639016,
+        "max": 639016,
+        "p50": 639016,
+        "p95": 639016
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.600000023841858,
+          "harvestMs": 1.100000023841858,
+          "deferredMs": 8.199999928474426,
+          "activeMs": 5.700000047683716,
+          "totalMs": 13.899999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639016,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.800000071525574,
+          "harvestMs": 1.1999999284744263,
+          "deferredMs": 8,
+          "activeMs": 6,
+          "totalMs": 14,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639016,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.800000071525574,
+          "harvestMs": 1.1999999284744263,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 6,
+          "totalMs": 14.100000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639016,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.100000023841858,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 6.5,
+          "totalMs": 14.600000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639016,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.799999952316284,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 8.399999976158142,
+          "activeMs": 6,
+          "totalMs": 14.399999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639016,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-posttask",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 5.060000038146972,
+        "min": 4.600000023841858,
+        "max": 5.899999976158142,
+        "p50": 4.700000047683716,
+        "p95": 5.899999976158142
+      },
+      "harvestMs": {
+        "mean": 1.2399999618530273,
+        "min": 1.0999999046325684,
+        "max": 1.5,
+        "p50": 1.100000023841858,
+        "p95": 1.5
+      },
+      "deferredMs": {
+        "mean": 8.100000023841858,
+        "min": 8,
+        "max": 8.200000047683716,
+        "p50": 8.100000023841858,
+        "p95": 8.200000047683716
+      },
+      "activeMs": {
+        "mean": 6.3,
+        "min": 5.700000047683716,
+        "max": 7.399999976158142,
+        "p50": 5.799999952316284,
+        "p95": 7.399999976158142
+      },
+      "totalMs": {
+        "mean": 14.400000023841859,
+        "min": 13.799999952316284,
+        "max": 15.5,
+        "p50": 14,
+        "p95": 15.5
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 649075.2,
+        "min": 639120,
+        "max": 688392,
+        "p50": 639300,
+        "p95": 688392
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.700000047683716,
+          "harvestMs": 1.0999999046325684,
+          "deferredMs": 8.200000047683716,
+          "activeMs": 5.799999952316284,
+          "totalMs": 14,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639420,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.899999976158142,
+          "harvestMs": 1.5,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 7.399999976158142,
+          "totalMs": 15.5,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639300,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.600000023841858,
+          "harvestMs": 1.100000023841858,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 5.700000047683716,
+          "totalMs": 13.800000071525574,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639144,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.400000095367432,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 8.100000023841858,
+          "activeMs": 6.800000071525574,
+          "totalMs": 14.900000095367432,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 688392,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.700000047683716,
+          "harvestMs": 1.0999999046325684,
+          "deferredMs": 8,
+          "activeMs": 5.799999952316284,
+          "totalMs": 13.799999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 639120,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.92000002861023,
+        "min": 4.5,
+        "max": 5.600000023841858,
+        "p50": 4.700000047683716,
+        "p95": 5.600000023841858
+      },
+      "harvestMs": {
+        "mean": 1.4799999713897705,
+        "min": 1.2999999523162842,
+        "max": 1.6999999284744263,
+        "p50": 1.5,
+        "p95": 1.6999999284744263
+      },
+      "deferredMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "activeMs": {
+        "mean": 6.4,
+        "min": 6,
+        "max": 7,
+        "p50": 6,
+        "p95": 7
+      },
+      "totalMs": {
+        "mean": 6.420000004768371,
+        "min": 6,
+        "max": 7.100000023841858,
+        "p50": 6,
+        "p95": 7.100000023841858
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 625923.2,
+        "min": 624372,
+        "max": 628448,
+        "p50": 624372,
+        "p95": 628448
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.5,
+          "deferredMs": 0,
+          "activeMs": 6,
+          "totalMs": 6,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 628448,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.300000071525574,
+          "harvestMs": 1.6999999284744263,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 7,
+          "totalMs": 7.100000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 628052,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.700000047683716,
+          "harvestMs": 1.2999999523162842,
+          "deferredMs": 0,
+          "activeMs": 6,
+          "totalMs": 6,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624372,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.5,
+          "deferredMs": 0,
+          "activeMs": 6,
+          "totalMs": 6,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624372,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 5.600000023841858,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 7,
+          "totalMs": 7,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624372,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear-interesting",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.6999999523162845,
+        "min": 4.299999952316284,
+        "max": 5.699999928474426,
+        "p50": 4.399999976158142,
+        "p95": 5.699999928474426
+      },
+      "harvestMs": {
+        "mean": 9.259999990463257,
+        "min": 8.899999976158142,
+        "max": 10.100000023841858,
+        "p50": 9.199999928474426,
+        "p95": 10.100000023841858
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 13.959999942779541,
+        "min": 13.199999928474426,
+        "max": 15.799999952316284,
+        "p50": 13.599999904632568,
+        "p95": 15.799999952316284
+      },
+      "totalMs": {
+        "mean": 13.959999942779541,
+        "min": 13.199999928474426,
+        "max": 15.799999952316284,
+        "p50": 13.599999904632568,
+        "p95": 15.799999952316284
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 624357.6,
+        "min": 624348,
+        "max": 624372,
+        "p50": 624348,
+        "p95": 624372
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 5.699999928474426,
+          "harvestMs": 10.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 15.799999952316284,
+          "totalMs": 15.799999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624348,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.699999928474426,
+          "harvestMs": 8.899999976158142,
+          "deferredMs": 0,
+          "activeMs": 13.599999904632568,
+          "totalMs": 13.599999904632568,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624372,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.399999976158142,
+          "harvestMs": 9.200000047683716,
+          "deferredMs": 0,
+          "activeMs": 13.600000023841858,
+          "totalMs": 13.600000023841858,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624372,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.399999976158142,
+          "harvestMs": 9.199999928474426,
+          "deferredMs": 0,
+          "activeMs": 13.599999904632568,
+          "totalMs": 13.599999904632568,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624348,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.299999952316284,
+          "harvestMs": 8.899999976158142,
+          "deferredMs": 0,
+          "activeMs": 13.199999928474426,
+          "totalMs": 13.199999928474426,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 624348,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear-interesting-async",
+      "markCount": 10000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 4.559999942779541,
+        "min": 4.5,
+        "max": 4.599999904632568,
+        "p50": 4.599999904632568,
+        "p95": 4.599999904632568
+      },
+      "harvestMs": {
+        "mean": 1.3200000524520874,
+        "min": 1.2000000476837158,
+        "max": 1.4000000953674316,
+        "p50": 1.3000000715255737,
+        "p95": 1.4000000953674316
+      },
+      "deferredMs": {
+        "mean": 7.479999947547912,
+        "min": 7.199999928474426,
+        "max": 7.699999928474426,
+        "p50": 7.5,
+        "p95": 7.699999928474426
+      },
+      "activeMs": {
+        "mean": 5.879999995231628,
+        "min": 5.700000047683716,
+        "max": 6,
+        "p50": 5.899999976158142,
+        "p95": 6
+      },
+      "totalMs": {
+        "mean": 13.359999942779542,
+        "min": 13.099999904632568,
+        "max": 13.599999904632568,
+        "p50": 13.399999976158142,
+        "p95": 13.599999904632568
+      },
+      "interestingCount": 1000,
+      "heapDeltaBytes": {
+        "mean": 641880.8,
+        "min": 638748,
+        "max": 649228,
+        "p50": 638772,
+        "p95": 649228
+      },
+      "markBufferEntries": 9000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 4.599999904632568,
+          "harvestMs": 1.4000000953674316,
+          "deferredMs": 7.599999904632568,
+          "activeMs": 6,
+          "totalMs": 13.599999904632568,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 649228,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.399999976158142,
+          "deferredMs": 7.5,
+          "activeMs": 5.899999976158142,
+          "totalMs": 13.399999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 643908,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.5,
+          "harvestMs": 1.2000000476837158,
+          "deferredMs": 7.699999928474426,
+          "activeMs": 5.700000047683716,
+          "totalMs": 13.399999976158142,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638772,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.599999904632568,
+          "harvestMs": 1.3000000715255737,
+          "deferredMs": 7.399999976158142,
+          "activeMs": 5.899999976158142,
+          "totalMs": 13.299999952316284,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638748,
+          "markBufferEntries": 9000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 4.599999904632568,
+          "harvestMs": 1.3000000715255737,
+          "deferredMs": 7.199999928474426,
+          "activeMs": 5.899999976158142,
+          "totalMs": 13.099999904632568,
+          "interestingCount": 1000,
+          "heapDeltaBytes": 638748,
+          "markBufferEntries": 9000
+        }
+      ]
+    },
+    {
+      "approach": "baseline",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 55.599999976158145,
+        "min": 52.59999990463257,
+        "max": 61.60000002384186,
+        "p50": 54,
+        "p95": 61.60000002384186
+      },
+      "harvestMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 55.599999976158145,
+        "min": 52.59999990463257,
+        "max": 61.60000002384186,
+        "p50": 54,
+        "p95": 61.60000002384186
+      },
+      "totalMs": {
+        "mean": 55.599999976158145,
+        "min": 52.59999990463257,
+        "max": 61.60000002384186,
+        "p50": 54,
+        "p95": 61.60000002384186
+      },
+      "interestingCount": 0,
+      "heapDeltaBytes": {
+        "mean": 2751165.2,
+        "min": 2749110,
+        "max": 2759314,
+        "p50": 2749138,
+        "p95": 2759314
+      },
+      "markBufferEntries": 100000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 55.89999997615814,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 55.89999997615814,
+          "totalMs": 55.89999997615814,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2759314,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 61.60000002384186,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 61.60000002384186,
+          "totalMs": 61.60000002384186,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749126,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 52.59999990463257,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 52.59999990463257,
+          "totalMs": 52.59999990463257,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749110,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 53.89999997615814,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 53.89999997615814,
+          "totalMs": 53.89999997615814,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749138,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 54,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 54,
+          "totalMs": 54,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749138,
+          "markBufferEntries": 100000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 56.3400000333786,
+        "min": 55.300000071525574,
+        "max": 57.60000002384186,
+        "p50": 56.200000047683716,
+        "p95": 57.60000002384186
+      },
+      "harvestMs": {
+        "mean": 16.5,
+        "min": 15.699999928474426,
+        "max": 17.600000023841858,
+        "p50": 16.100000023841858,
+        "p95": 17.600000023841858
+      },
+      "deferredMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "activeMs": {
+        "mean": 72.8400000333786,
+        "min": 71,
+        "max": 74.20000004768372,
+        "p50": 73.70000004768372,
+        "p95": 74.20000004768372
+      },
+      "totalMs": {
+        "mean": 72.86000003814698,
+        "min": 71,
+        "max": 74.20000004768372,
+        "p50": 73.70000004768372,
+        "p95": 74.20000004768372
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6421038.4,
+        "min": 6416372,
+        "max": 6439644,
+        "p50": 6416376,
+        "p95": 6439644
+      },
+      "markBufferEntries": 100000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 56.200000047683716,
+          "harvestMs": 17.600000023841858,
+          "deferredMs": 0,
+          "activeMs": 73.80000007152557,
+          "totalMs": 73.80000007152557,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416428,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 55.700000047683716,
+          "harvestMs": 15.799999952316284,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 71.5,
+          "totalMs": 71.60000002384186,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6439644,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 57.60000002384186,
+          "harvestMs": 16.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 73.70000004768372,
+          "totalMs": 73.70000004768372,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416376,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 55.300000071525574,
+          "harvestMs": 15.699999928474426,
+          "deferredMs": 0,
+          "activeMs": 71,
+          "totalMs": 71,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416372,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 56.89999997615814,
+          "harvestMs": 17.300000071525574,
+          "deferredMs": 0,
+          "activeMs": 74.20000004768372,
+          "totalMs": 74.20000004768372,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416372,
+          "markBufferEntries": 100000
+        }
+      ]
+    },
+    {
+      "approach": "observer-unbuffered",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 59.21999998092652,
+        "min": 57.60000002384186,
+        "max": 61.09999990463257,
+        "p50": 58.39999997615814,
+        "p95": 61.09999990463257
+      },
+      "harvestMs": {
+        "mean": 16.52000000476837,
+        "min": 15.700000047683716,
+        "max": 17.90000009536743,
+        "p50": 16.299999952316284,
+        "p95": 17.90000009536743
+      },
+      "deferredMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "activeMs": {
+        "mean": 75.73999998569488,
+        "min": 73.39999997615814,
+        "max": 78.60000002384186,
+        "p50": 75.29999995231628,
+        "p95": 78.60000002384186
+      },
+      "totalMs": {
+        "mean": 75.75999999046326,
+        "min": 73.39999997615814,
+        "max": 78.60000002384186,
+        "p50": 75.39999997615814,
+        "p95": 78.60000002384186
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6417206.4,
+        "min": 6416400,
+        "max": 6420360,
+        "p50": 6416424,
+        "p95": 6420360
+      },
+      "markBufferEntries": 100000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 58.39999997615814,
+          "harvestMs": 16.899999976158142,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 75.29999995231628,
+          "totalMs": 75.39999997615814,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6420360,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 58.300000071525574,
+          "harvestMs": 16.299999952316284,
+          "deferredMs": 0,
+          "activeMs": 74.60000002384186,
+          "totalMs": 74.60000002384186,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416424,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 60.699999928474426,
+          "harvestMs": 17.90000009536743,
+          "deferredMs": 0,
+          "activeMs": 78.60000002384186,
+          "totalMs": 78.60000002384186,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416424,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 61.09999990463257,
+          "harvestMs": 15.700000047683716,
+          "deferredMs": 0,
+          "activeMs": 76.79999995231628,
+          "totalMs": 76.79999995231628,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416400,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 57.60000002384186,
+          "harvestMs": 15.799999952316284,
+          "deferredMs": 0,
+          "activeMs": 73.39999997615814,
+          "totalMs": 73.39999997615814,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416424,
+          "markBufferEntries": 100000
+        }
+      ]
+    },
+    {
+      "approach": "observer-buffered",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.04000000953674317,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "markMs": {
+        "mean": 62.77999997138977,
+        "min": 53.5,
+        "max": 92.29999995231628,
+        "p50": 55.5,
+        "p95": 92.29999995231628
+      },
+      "harvestMs": {
+        "mean": 15.72000002861023,
+        "min": 15.299999952316284,
+        "max": 16.300000071525574,
+        "p50": 15.600000023841858,
+        "p95": 16.300000071525574
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 78.54000000953674,
+        "min": 69.40000009536743,
+        "max": 108.70000004768372,
+        "p50": 70.79999995231628,
+        "p95": 108.70000004768372
+      },
+      "totalMs": {
+        "mean": 78.54000000953674,
+        "min": 69.40000009536743,
+        "max": 108.70000004768372,
+        "p50": 70.79999995231628,
+        "p95": 108.70000004768372
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6416414.4,
+        "min": 6416400,
+        "max": 6416424,
+        "p50": 6416424,
+        "p95": 6416424
+      },
+      "markBufferEntries": 100000,
+      "rawRuns": [
+        {
+          "setupMs": 0.10000002384185791,
+          "markMs": 92.29999995231628,
+          "harvestMs": 16.300000071525574,
+          "deferredMs": 0,
+          "activeMs": 108.70000004768372,
+          "totalMs": 108.70000004768372,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416424,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 55.5,
+          "harvestMs": 15.299999952316284,
+          "deferredMs": 0,
+          "activeMs": 70.79999995231628,
+          "totalMs": 70.79999995231628,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416400,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0.10000002384185791,
+          "markMs": 53.5,
+          "harvestMs": 15.800000071525574,
+          "deferredMs": 0,
+          "activeMs": 69.40000009536743,
+          "totalMs": 69.40000009536743,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416424,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 54.699999928474426,
+          "harvestMs": 15.600000023841858,
+          "deferredMs": 0,
+          "activeMs": 70.29999995231628,
+          "totalMs": 70.29999995231628,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416400,
+          "markBufferEntries": 100000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 57.89999997615814,
+          "harvestMs": 15.600000023841858,
+          "deferredMs": 0,
+          "activeMs": 73.5,
+          "totalMs": 73.5,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416424,
+          "markBufferEntries": 100000
+        }
+      ]
+    },
+    {
+      "approach": "mark-and-clear-per-mark",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 59.360000014305115,
+        "min": 56.700000047683716,
+        "max": 62.39999997615814,
+        "p50": 58.60000002384186,
+        "p95": 62.39999997615814
+      },
+      "harvestMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 59.360000014305115,
+        "min": 56.700000047683716,
+        "max": 62.39999997615814,
+        "p50": 58.60000002384186,
+        "p95": 62.39999997615814
+      },
+      "totalMs": {
+        "mean": 59.360000014305115,
+        "min": 56.700000047683716,
+        "max": 62.39999997615814,
+        "p50": 58.60000002384186,
+        "p95": 62.39999997615814
+      },
+      "interestingCount": 0,
+      "heapDeltaBytes": {
+        "mean": 2749074,
+        "min": 2749074,
+        "max": 2749074,
+        "p50": 2749074,
+        "p95": 2749074
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 62.39999997615814,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 62.39999997615814,
+          "totalMs": 62.39999997615814,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749074,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 57.700000047683716,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 57.700000047683716,
+          "totalMs": 57.700000047683716,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749074,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 56.700000047683716,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 56.700000047683716,
+          "totalMs": 56.700000047683716,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749074,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 58.60000002384186,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 58.60000002384186,
+          "totalMs": 58.60000002384186,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749074,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 61.39999997615814,
+          "harvestMs": 0,
+          "deferredMs": 0,
+          "activeMs": 61.39999997615814,
+          "totalMs": 61.39999997615814,
+          "interestingCount": 0,
+          "heapDeltaBytes": 2749074,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 62.099999976158145,
+        "min": 60.700000047683716,
+        "max": 63.39999997615814,
+        "p50": 62.09999990463257,
+        "p95": 63.39999997615814
+      },
+      "harvestMs": {
+        "mean": 17.120000028610228,
+        "min": 16.100000023841858,
+        "max": 18.5,
+        "p50": 17,
+        "p95": 18.5
+      },
+      "deferredMs": {
+        "mean": 0.019999980926513672,
+        "min": 0,
+        "max": 0.09999990463256836,
+        "p50": 0,
+        "p95": 0.09999990463256836
+      },
+      "activeMs": {
+        "mean": 79.22000000476837,
+        "min": 77.80000007152557,
+        "max": 81.10000002384186,
+        "p50": 79.09999990463257,
+        "p95": 81.10000002384186
+      },
+      "totalMs": {
+        "mean": 79.23999998569488,
+        "min": 77.80000007152557,
+        "max": 81.19999992847443,
+        "p50": 79.09999990463257,
+        "p95": 81.19999992847443
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6421916.8,
+        "min": 6416456,
+        "max": 6439744,
+        "p50": 6416492,
+        "p95": 6439744
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 60.700000047683716,
+          "harvestMs": 18.5,
+          "deferredMs": 0,
+          "activeMs": 79.20000004768372,
+          "totalMs": 79.20000004768372,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6420404,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 62.09999990463257,
+          "harvestMs": 17,
+          "deferredMs": 0,
+          "activeMs": 79.09999990463257,
+          "totalMs": 79.09999990463257,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416492,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 63.39999997615814,
+          "harvestMs": 17.700000047683716,
+          "deferredMs": 0.09999990463256836,
+          "activeMs": 81.10000002384186,
+          "totalMs": 81.19999992847443,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416488,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 61.5,
+          "harvestMs": 16.300000071525574,
+          "deferredMs": 0,
+          "activeMs": 77.80000007152557,
+          "totalMs": 77.80000007152557,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416456,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 62.799999952316284,
+          "harvestMs": 16.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 78.89999997615814,
+          "totalMs": 78.89999997615814,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6439744,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "markMs": {
+        "mean": 435.8799999952316,
+        "min": 413.60000002384186,
+        "max": 472.7000000476837,
+        "p50": 418.5,
+        "p95": 472.7000000476837
+      },
+      "harvestMs": {
+        "mean": 13.920000004768372,
+        "min": 13.399999976158142,
+        "max": 14.5,
+        "p50": 14,
+        "p95": 14.5
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 449.82000000476836,
+        "min": 427,
+        "max": 487.2000000476837,
+        "p50": 432.5,
+        "p95": 487.2000000476837
+      },
+      "totalMs": {
+        "mean": 449.82000000476836,
+        "min": 427,
+        "max": 487.2000000476837,
+        "p50": 432.5,
+        "p95": 487.2000000476837
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6430659.2,
+        "min": 6416460,
+        "max": 6460344,
+        "p50": 6416492,
+        "p95": 6460344
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 472.7000000476837,
+          "harvestMs": 14.5,
+          "deferredMs": 0,
+          "activeMs": 487.2000000476837,
+          "totalMs": 487.2000000476837,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6460344,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 460.6999999284744,
+          "harvestMs": 13.600000023841858,
+          "deferredMs": 0,
+          "activeMs": 474.2999999523163,
+          "totalMs": 474.2999999523163,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416492,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 413.60000002384186,
+          "harvestMs": 13.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 427,
+          "totalMs": 427,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416492,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 418.5,
+          "harvestMs": 14,
+          "deferredMs": 0,
+          "activeMs": 432.5,
+          "totalMs": 432.5,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416460,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0.10000002384185791,
+          "markMs": 413.89999997615814,
+          "harvestMs": 14.100000023841858,
+          "deferredMs": 0,
+          "activeMs": 428.10000002384186,
+          "totalMs": 428.10000002384186,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6443508,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-async",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 50.50000002384186,
+        "min": 49.700000047683716,
+        "max": 51.5,
+        "p50": 50.60000002384186,
+        "p95": 51.5
+      },
+      "harvestMs": {
+        "mean": 13.839999985694885,
+        "min": 13.600000023841858,
+        "max": 14.099999904632568,
+        "p50": 13.899999976158142,
+        "p95": 14.099999904632568
+      },
+      "deferredMs": {
+        "mean": 1079.0799999713897,
+        "min": 968,
+        "max": 1258.5999999046326,
+        "p50": 1076.2999999523163,
+        "p95": 1258.5999999046326
+      },
+      "activeMs": {
+        "mean": 64.34000000953674,
+        "min": 63.300000071525574,
+        "max": 65.5,
+        "p50": 64.50000011920929,
+        "p95": 65.5
+      },
+      "totalMs": {
+        "mean": 1143.4199999809266,
+        "min": 1031.6999999284744,
+        "max": 1323.1000000238419,
+        "p50": 1139.6000000238419,
+        "p95": 1323.1000000238419
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6589281.6,
+        "min": 6572272,
+        "max": 6621960,
+        "p50": 6577344,
+        "p95": 6621960
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 50.90000009536743,
+          "harvestMs": 13.600000023841858,
+          "deferredMs": 1258.5999999046326,
+          "activeMs": 64.50000011920929,
+          "totalMs": 1323.1000000238419,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6621960,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 49.700000047683716,
+          "harvestMs": 13.600000023841858,
+          "deferredMs": 1076.2999999523163,
+          "activeMs": 63.300000071525574,
+          "totalMs": 1139.6000000238419,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572272,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 51.5,
+          "harvestMs": 14,
+          "deferredMs": 1008.7999999523163,
+          "activeMs": 65.5,
+          "totalMs": 1074.2999999523163,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572272,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 50.60000002384186,
+          "harvestMs": 14.099999904632568,
+          "deferredMs": 1083.7000000476837,
+          "activeMs": 64.69999992847443,
+          "totalMs": 1148.3999999761581,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6577344,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 49.799999952316284,
+          "harvestMs": 13.899999976158142,
+          "deferredMs": 968,
+          "activeMs": 63.699999928474426,
+          "totalMs": 1031.6999999284744,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6602560,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-async-each",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 52.10000002384186,
+        "min": 51.5,
+        "max": 53.90000009536743,
+        "p50": 51.60000002384186,
+        "p95": 53.90000009536743
+      },
+      "harvestMs": {
+        "mean": 14.359999990463256,
+        "min": 13.600000023841858,
+        "max": 15.899999976158142,
+        "p50": 13.899999976158142,
+        "p95": 15.899999976158142
+      },
+      "deferredMs": {
+        "mean": 971.4599999904633,
+        "min": 858.7999999523163,
+        "max": 1057.8999999761581,
+        "p50": 964.1000000238419,
+        "p95": 1057.8999999761581
+      },
+      "activeMs": {
+        "mean": 66.46000001430511,
+        "min": 65.20000004768372,
+        "max": 68.50000011920929,
+        "p50": 65.39999997615814,
+        "p95": 68.50000011920929
+      },
+      "totalMs": {
+        "mean": 1037.9200000047683,
+        "min": 924,
+        "max": 1125.7999999523163,
+        "p50": 1029.3999999761581,
+        "p95": 1125.7999999523163
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 9022678.4,
+        "min": 9016588,
+        "max": 9044468,
+        "p50": 9017420,
+        "p95": 9044468
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 51.5,
+          "harvestMs": 13.799999952316284,
+          "deferredMs": 964.1000000238419,
+          "activeMs": 65.29999995231628,
+          "totalMs": 1029.3999999761581,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 9017496,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 51.5,
+          "harvestMs": 13.899999976158142,
+          "deferredMs": 960.7000000476837,
+          "activeMs": 65.39999997615814,
+          "totalMs": 1026.1000000238419,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 9044468,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 53.90000009536743,
+          "harvestMs": 14.600000023841858,
+          "deferredMs": 1015.7999999523163,
+          "activeMs": 68.50000011920929,
+          "totalMs": 1084.3000000715256,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 9017420,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 52,
+          "harvestMs": 15.899999976158142,
+          "deferredMs": 1057.8999999761581,
+          "activeMs": 67.89999997615814,
+          "totalMs": 1125.7999999523163,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 9017420,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 51.60000002384186,
+          "harvestMs": 13.600000023841858,
+          "deferredMs": 858.7999999523163,
+          "activeMs": 65.20000004768372,
+          "totalMs": 924,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 9016588,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-task",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 52.320000004768374,
+        "min": 50.39999997615814,
+        "max": 54.60000002384186,
+        "p50": 52.89999997615814,
+        "p95": 54.60000002384186
+      },
+      "harvestMs": {
+        "mean": 13.639999985694885,
+        "min": 13.299999952316284,
+        "max": 14.100000023841858,
+        "p50": 13.5,
+        "p95": 14.100000023841858
+      },
+      "deferredMs": {
+        "mean": 1035.3,
+        "min": 954.7999999523163,
+        "max": 1132.1000000238419,
+        "p50": 1020.3999999761581,
+        "p95": 1132.1000000238419
+      },
+      "activeMs": {
+        "mean": 65.95999999046326,
+        "min": 63.699999928474426,
+        "max": 68.10000002384186,
+        "p50": 66.89999997615814,
+        "p95": 68.10000002384186
+      },
+      "totalMs": {
+        "mean": 1101.2599999904633,
+        "min": 1021.7999999523163,
+        "max": 1199,
+        "p50": 1088.5,
+        "p95": 1199
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6592283.2,
+        "min": 6572332,
+        "max": 6621164,
+        "p50": 6574424,
+        "p95": 6621164
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 50.39999997615814,
+          "harvestMs": 13.299999952316284,
+          "deferredMs": 1006.3000000715256,
+          "activeMs": 63.699999928474426,
+          "totalMs": 1070,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6621164,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 50.60000002384186,
+          "harvestMs": 13.5,
+          "deferredMs": 1062.8999999761581,
+          "activeMs": 64.10000002384186,
+          "totalMs": 1127,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572332,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 52.89999997615814,
+          "harvestMs": 14.100000023841858,
+          "deferredMs": 954.7999999523163,
+          "activeMs": 67,
+          "totalMs": 1021.7999999523163,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572332,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 53.10000002384186,
+          "harvestMs": 13.799999952316284,
+          "deferredMs": 1132.1000000238419,
+          "activeMs": 66.89999997615814,
+          "totalMs": 1199,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6621164,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 54.60000002384186,
+          "harvestMs": 13.5,
+          "deferredMs": 1020.3999999761581,
+          "activeMs": 68.10000002384186,
+          "totalMs": 1088.5,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6574424,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-idle",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "markMs": {
+        "mean": 54.24000000953674,
+        "min": 49.700000047683716,
+        "max": 61.699999928474426,
+        "p50": 52.200000047683716,
+        "p95": 61.699999928474426
+      },
+      "harvestMs": {
+        "mean": 15.87999997138977,
+        "min": 13.699999928474426,
+        "max": 17.600000023841858,
+        "p50": 16.600000023841858,
+        "p95": 17.600000023841858
+      },
+      "deferredMs": {
+        "mean": 1044.5200000286102,
+        "min": 963.7000000476837,
+        "max": 1135.8999999761581,
+        "p50": 1026.8999999761581,
+        "p95": 1135.8999999761581
+      },
+      "activeMs": {
+        "mean": 70.13999998569489,
+        "min": 66.10000002384186,
+        "max": 79.29999995231628,
+        "p50": 68.20000004768372,
+        "p95": 79.29999995231628
+      },
+      "totalMs": {
+        "mean": 1114.660000014305,
+        "min": 1033.5,
+        "max": 1204.1000000238419,
+        "p50": 1106.1999999284744,
+        "p95": 1204.1000000238419
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 1642581,
+        "min": -874239,
+        "max": 2273294,
+        "p50": 2273174,
+        "p95": 2273294
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0.10000002384185791,
+          "markMs": 56,
+          "harvestMs": 13.699999928474426,
+          "deferredMs": 963.7000000476837,
+          "activeMs": 69.79999995231628,
+          "totalMs": 1033.5,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 2273174,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 52.200000047683716,
+          "harvestMs": 13.899999976158142,
+          "deferredMs": 1091.3000000715256,
+          "activeMs": 66.10000002384186,
+          "totalMs": 1157.4000000953674,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 2273294,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 51.60000002384186,
+          "harvestMs": 16.600000023841858,
+          "deferredMs": 1135.8999999761581,
+          "activeMs": 68.20000004768372,
+          "totalMs": 1204.1000000238419,
+          "interestingCount": 10000,
+          "heapDeltaBytes": -874239,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 61.699999928474426,
+          "harvestMs": 17.600000023841858,
+          "deferredMs": 1026.8999999761581,
+          "activeMs": 79.29999995231628,
+          "totalMs": 1106.1999999284744,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 2267458,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 49.700000047683716,
+          "harvestMs": 17.59999990463257,
+          "deferredMs": 1004.8000000715256,
+          "activeMs": 67.29999995231628,
+          "totalMs": 1072.1000000238419,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 2273218,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "observer-clear-per-mark-interesting-posttask",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 55.5,
+        "min": 50.89999997615814,
+        "max": 62.300000071525574,
+        "p50": 56.200000047683716,
+        "p95": 62.300000071525574
+      },
+      "harvestMs": {
+        "mean": 14.560000014305114,
+        "min": 13.800000071525574,
+        "max": 15.399999976158142,
+        "p50": 14.600000023841858,
+        "p95": 15.399999976158142
+      },
+      "deferredMs": {
+        "mean": 2214.6999999761583,
+        "min": 2160.3000000715256,
+        "max": 2255.0999999046326,
+        "p50": 2207.1999999284744,
+        "p95": 2255.0999999046326
+      },
+      "activeMs": {
+        "mean": 70.06000001430512,
+        "min": 65,
+        "max": 77.70000004768372,
+        "p50": 70.80000007152557,
+        "p95": 77.70000004768372
+      },
+      "totalMs": {
+        "mean": 2284.7599999904633,
+        "min": 2231.899999976158,
+        "max": 2327,
+        "p50": 2272.1999999284744,
+        "p95": 2327
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6582092.8,
+        "min": 6572316,
+        "max": 6621152,
+        "p50": 6572340,
+        "p95": 6621152
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 51.39999997615814,
+          "harvestMs": 13.800000071525574,
+          "deferredMs": 2201.600000023842,
+          "activeMs": 65.20000004768372,
+          "totalMs": 2266.8000000715256,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572316,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 56.200000047683716,
+          "harvestMs": 14.600000023841858,
+          "deferredMs": 2255.0999999046326,
+          "activeMs": 70.80000007152557,
+          "totalMs": 2325.899999976158,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572316,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 50.89999997615814,
+          "harvestMs": 14.100000023841858,
+          "deferredMs": 2207.1999999284744,
+          "activeMs": 65,
+          "totalMs": 2272.1999999284744,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6621152,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 56.699999928474426,
+          "harvestMs": 14.899999976158142,
+          "deferredMs": 2160.3000000715256,
+          "activeMs": 71.59999990463257,
+          "totalMs": 2231.899999976158,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572340,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 62.300000071525574,
+          "harvestMs": 15.399999976158142,
+          "deferredMs": 2249.2999999523163,
+          "activeMs": 77.70000004768372,
+          "totalMs": 2327,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572340,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 50.3400000333786,
+        "min": 47.799999952316284,
+        "max": 53.90000009536743,
+        "p50": 48.300000071525574,
+        "p95": 53.90000009536743
+      },
+      "harvestMs": {
+        "mean": 16.039999961853027,
+        "min": 15.200000047683716,
+        "max": 17.899999976158142,
+        "p50": 15.599999904632568,
+        "p95": 17.899999976158142
+      },
+      "deferredMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "activeMs": {
+        "mean": 66.37999999523163,
+        "min": 63,
+        "max": 71.80000007152557,
+        "p50": 63.89999997615814,
+        "p95": 71.80000007152557
+      },
+      "totalMs": {
+        "mean": 66.37999999523163,
+        "min": 63,
+        "max": 71.80000007152557,
+        "p50": 63.89999997615814,
+        "p95": 71.80000007152557
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6417652.8,
+        "min": 6416404,
+        "max": 6420972,
+        "p50": 6416428,
+        "p95": 6420972
+      },
+      "markBufferEntries": 0,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 53.5,
+          "harvestMs": 16.09999990463257,
+          "deferredMs": 0,
+          "activeMs": 69.59999990463257,
+          "totalMs": 69.59999990463257,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6420972,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 48.200000047683716,
+          "harvestMs": 15.399999976158142,
+          "deferredMs": 0,
+          "activeMs": 63.60000002384186,
+          "totalMs": 63.60000002384186,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6418032,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 48.300000071525574,
+          "harvestMs": 15.599999904632568,
+          "deferredMs": 0,
+          "activeMs": 63.89999997615814,
+          "totalMs": 63.89999997615814,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416404,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 53.90000009536743,
+          "harvestMs": 17.899999976158142,
+          "deferredMs": 0,
+          "activeMs": 71.80000007152557,
+          "totalMs": 71.80000007152557,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416428,
+          "markBufferEntries": 0
+        },
+        {
+          "setupMs": 0,
+          "markMs": 47.799999952316284,
+          "harvestMs": 15.200000047683716,
+          "deferredMs": 0,
+          "activeMs": 63,
+          "totalMs": 63,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416428,
+          "markBufferEntries": 0
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear-interesting",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 51.29999997615814,
+        "min": 50.699999928474426,
+        "max": 52.10000002384186,
+        "p50": 50.89999997615814,
+        "p95": 52.10000002384186
+      },
+      "harvestMs": {
+        "mean": 1002.6800000190735,
+        "min": 922.6999999284744,
+        "max": 1096.8000000715256,
+        "p50": 1009.9000000953674,
+        "p95": 1096.8000000715256
+      },
+      "deferredMs": {
+        "mean": 0.020000004768371583,
+        "min": 0,
+        "max": 0.10000002384185791,
+        "p50": 0,
+        "p95": 0.10000002384185791
+      },
+      "activeMs": {
+        "mean": 1053.9799999952315,
+        "min": 974.7999999523163,
+        "max": 1147.5,
+        "p50": 1060.8000000715256,
+        "p95": 1147.5
+      },
+      "totalMs": {
+        "mean": 1054,
+        "min": 974.7999999523163,
+        "max": 1147.5,
+        "p50": 1060.8000000715256,
+        "p95": 1147.5
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6420992.8,
+        "min": 6416348,
+        "max": 6439504,
+        "p50": 6416372,
+        "p95": 6439504
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 52,
+          "harvestMs": 1031.1999999284744,
+          "deferredMs": 0.10000002384185791,
+          "activeMs": 1083.1999999284744,
+          "totalMs": 1083.2999999523163,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6439504,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 50.799999952316284,
+          "harvestMs": 952.8000000715256,
+          "deferredMs": 0,
+          "activeMs": 1003.6000000238419,
+          "totalMs": 1003.6000000238419,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416376,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 50.89999997615814,
+          "harvestMs": 1009.9000000953674,
+          "deferredMs": 0,
+          "activeMs": 1060.8000000715256,
+          "totalMs": 1060.8000000715256,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416364,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 52.10000002384186,
+          "harvestMs": 922.6999999284744,
+          "deferredMs": 0,
+          "activeMs": 974.7999999523163,
+          "totalMs": 974.7999999523163,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416372,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 50.699999928474426,
+          "harvestMs": 1096.8000000715256,
+          "deferredMs": 0,
+          "activeMs": 1147.5,
+          "totalMs": 1147.5,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6416348,
+          "markBufferEntries": 90000
+        }
+      ]
+    },
+    {
+      "approach": "getEntries-clear-interesting-async",
+      "markCount": 100000,
+      "iterations": 5,
+      "setupMs": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "markMs": {
+        "mean": 48.28000001907348,
+        "min": 45.300000071525574,
+        "max": 52,
+        "p50": 48.699999928474426,
+        "p95": 52
+      },
+      "harvestMs": {
+        "mean": 13.799999976158142,
+        "min": 13.399999976158142,
+        "max": 14.199999928474426,
+        "p50": 13.899999976158142,
+        "p95": 14.199999928474426
+      },
+      "deferredMs": {
+        "mean": 952.1400000095367,
+        "min": 842.7999999523163,
+        "max": 1059.6000000238419,
+        "p50": 925.1000000238419,
+        "p95": 1059.6000000238419
+      },
+      "activeMs": {
+        "mean": 62.07999999523163,
+        "min": 58.700000047683716,
+        "max": 66.19999992847443,
+        "p50": 62.199999928474426,
+        "p95": 66.19999992847443
+      },
+      "totalMs": {
+        "mean": 1014.2200000047684,
+        "min": 901.5,
+        "max": 1122.7000000476837,
+        "p50": 985.3000000715256,
+        "p95": 1122.7000000476837
+      },
+      "interestingCount": 10000,
+      "heapDeltaBytes": {
+        "mean": 6575165.6,
+        "min": 6572336,
+        "max": 6579804,
+        "p50": 6574332,
+        "p95": 6579804
+      },
+      "markBufferEntries": 90000,
+      "rawRuns": [
+        {
+          "setupMs": 0,
+          "markMs": 49.200000047683716,
+          "harvestMs": 13.899999976158142,
+          "deferredMs": 1059.6000000238419,
+          "activeMs": 63.10000002384186,
+          "totalMs": 1122.7000000476837,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6579804,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 52,
+          "harvestMs": 14.199999928474426,
+          "deferredMs": 1031.5,
+          "activeMs": 66.19999992847443,
+          "totalMs": 1097.6999999284744,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572336,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 46.200000047683716,
+          "harvestMs": 14,
+          "deferredMs": 925.1000000238419,
+          "activeMs": 60.200000047683716,
+          "totalMs": 985.3000000715256,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6577020,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 45.300000071525574,
+          "harvestMs": 13.399999976158142,
+          "deferredMs": 842.7999999523163,
+          "activeMs": 58.700000047683716,
+          "totalMs": 901.5,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6574332,
+          "markBufferEntries": 90000
+        },
+        {
+          "setupMs": 0,
+          "markMs": 48.699999928474426,
+          "harvestMs": 13.5,
+          "deferredMs": 901.7000000476837,
+          "activeMs": 62.199999928474426,
+          "totalMs": 963.8999999761581,
+          "interestingCount": 10000,
+          "heapDeltaBytes": 6572336,
+          "markBufferEntries": 90000
+        }
+      ]
+    }
+  ]
+}

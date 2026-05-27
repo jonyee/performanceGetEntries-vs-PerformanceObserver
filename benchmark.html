@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>performance.getEntries vs PerformanceObserver benchmark</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 1.5rem; max-width: 60rem; }
+  pre { background: #f4f4f4; padding: 1rem; border-radius: 6px; overflow: auto; }
+  table { border-collapse: collapse; font-size: 0.85rem; margin-top: 0.75rem; }
+  th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  h2 { margin-top: 2rem; }
+  .controls { margin: 1rem 0; }
+  button { padding: 0.5rem 1rem; font-size: 1rem; }
+</style>
+</head>
+<body>
+<h1>performance.getEntries vs PerformanceObserver</h1>
+<p>
+  Compares four approaches to collecting performance marks of interest in a session:
+  <strong>baseline</strong> (no collection),
+  <strong>getEntries</strong> (one-shot harvest at the end),
+  <strong>observer-unbuffered</strong> (PerformanceObserver attached up front),
+  <strong>observer-buffered</strong> (PerformanceObserver with <code>buffered: true</code>).
+</p>
+<p>
+  Each cell runs <code>iterations</code> times and reports mean / min / max / p50 / p95 for
+  setup, mark-loop, harvest, and total time, plus the heap delta (Chrome only) and the
+  size of the mark buffer at the end.
+</p>
+<div class="controls">
+  <button id="run">Run benchmarks</button>
+  <span id="status"></span>
+</div>
+<div id="out"></div>
+
+<script>
+"use strict";
+
+// ---------- config ----------
+const DEFAULT_CONFIG = {
+  markCounts: [100, 1000, 10000, 100000, 1000000],
+  iterations: 5,
+  warmupIterations: 1,
+  interestingRate: 0.1, // 10% of marks match the allowlist prefix
+  interestingPrefix: "interesting.",
+  noisePrefix: "noise.",
+};
+
+// ---------- approaches ----------
+// Each approach exposes:
+//   setup(): start phase before any marks are emitted
+//   onComplete(): harvest phase after all marks are emitted; returns array of interesting entries
+//   teardown(): release any retained state
+//
+// The mark-emission loop is identical across approaches so we can isolate the cost
+// each approach imposes on `performance.mark()` itself.
+
+function approachBaseline() {
+  return {
+    name: "baseline",
+    setup() {},
+    onComplete() { return []; },
+    teardown() {},
+  };
+}
+
+function approachGetEntries(interestingPrefix) {
+  return {
+    name: "getEntries",
+    setup() {},
+    onComplete() {
+      const all = performance.getEntriesByType("mark");
+      const interesting = [];
+      for (let i = 0; i < all.length; i++) {
+        const entry = all[i];
+        if (entry.name.startsWith(interestingPrefix)) {
+          interesting.push(entry);
+        }
+      }
+      return interesting;
+    },
+    teardown() {},
+  };
+}
+
+function makeObserverApproach(name, observeOptions, interestingPrefix) {
+  let observer = null;
+  let collected = [];
+  const filterAndCollect = (entries) => {
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      if (entry.name.startsWith(interestingPrefix)) {
+        collected.push(entry);
+      }
+    }
+  };
+  return {
+    name,
+    setup() {
+      collected = [];
+      observer = new PerformanceObserver((list) => {
+        filterAndCollect(list.getEntries());
+      });
+      observer.observe(observeOptions);
+    },
+    onComplete() {
+      // PerformanceObserver entries are queued and delivered via a task (not a
+      // microtask in Chromium). To drain synchronously at end-of-session we use
+      // takeRecords(), which returns any queued-but-undelivered entries.
+      // This is the idiomatic synchronous-harvest path for the observer pattern.
+      const pending = observer.takeRecords();
+      if (pending.length > 0) filterAndCollect(pending);
+      observer.disconnect();
+      return collected;
+    },
+    teardown() {
+      observer = null;
+      collected = [];
+    },
+  };
+}
+
+function approachObserverUnbuffered(interestingPrefix) {
+  return makeObserverApproach(
+    "observer-unbuffered",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+}
+
+function approachObserverBuffered(interestingPrefix) {
+  return makeObserverApproach(
+    "observer-buffered",
+    { type: "mark", buffered: true },
+    interestingPrefix,
+  );
+}
+
+// Floor-cost variant: at the emission site, performance.mark(name) is followed
+// immediately by performance.clearMarks(name). No observer, nothing captured.
+// Useful as a microbenchmark of the mark + clear-by-name round-trip cost.
+function approachMarkAndClearPerMark() {
+  return {
+    name: "mark-and-clear-per-mark",
+    perMarkClear: true,
+    setup() {},
+    onComplete() { return []; },
+    teardown() {},
+  };
+}
+
+// Realistic product-code pattern: the emitter does `mark(name); clearMarks(name);`
+// inline (it doesn't want the engine to retain the entry), while a separately
+// attached PerformanceObserver captures interesting entries into a JS array.
+// performance.clearMarks(name) only affects the engine buffer; observer-queued
+// entries are still delivered, so the interesting set is fully captured.
+function approachObserverClearPerMark(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perMarkClear = true;
+  return base;
+}
+
+// Politest variant: observer is attached, but at the emission site we only
+// call clearMarks(name) for marks WE care about (those matching our interesting
+// prefix). Marks that don't match the prefix — modeling marks owned by other
+// code on the page — are left alone in the engine buffer. Only ~10% of marks
+// pay the per-mark clear cost; the buffer retains the other ~90%.
+function approachObserverClearPerMarkInteresting(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark-interesting",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perInterestingMarkClear = true;
+  return base;
+}
+
+// Same idea as approachObserverClearPerMarkInteresting, but the per-mark
+// clearMarks(name) calls are deferred to a microtask instead of running inline.
+// The intent is to move the clear cost off the synchronous emission path.
+// Spoiler: since microtasks all drain at the next checkpoint with the buffer
+// already at full size, total CPU is unchanged — the cost just shifts to harvest.
+function approachObserverClearPerMarkInterestingAsync(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark-interesting-async",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perInterestingMarkClearAsync = true;
+  return base;
+}
+
+// Same intent as approachObserverClearPerMarkInterestingAsync, but schedules
+// ONE microtask per interesting mark instead of batching all clears into a
+// single microtask. Tests whether finer-grained scheduling lets the buffer
+// drain incrementally. Spoiler: in a tight synchronous mark loop it does not,
+// because microtasks queued from sync JS only run after the loop ends — they
+// all drain back-to-back at the next checkpoint with the buffer at full size.
+function approachObserverClearPerMarkInterestingAsyncEach(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark-interesting-async-each",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perInterestingMarkClearAsyncEach = true;
+  return base;
+}
+
+// Defer the batched clear to a macrotask via setTimeout(fn, 0). Unlike a
+// microtask, a macrotask can be interleaved by the browser with rendering,
+// input handling, and other tasks. In a tight synchronous mark loop with no
+// competing work the wall-clock looks similar, but in real product code the
+// browser is free to interleave a paint or input event between the mark loop
+// and the clear task — so the clear can't stall the next frame.
+function approachObserverClearPerMarkInterestingTask(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark-interesting-task",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perInterestingMarkClearTask = true;
+  return base;
+}
+
+// Defer the batched clear to browser idle time via requestIdleCallback. The
+// callback receives a deadline that tells it how much idle time remains; this
+// implementation just drains the whole batch (no chunking) because the
+// benchmark generates ~10k clears per iteration which is small enough to fit
+// inside a single idle slot. In production a long batch could be chunked by
+// re-scheduling another rIC when deadline.timeRemaining() falls below a
+// threshold, naturally yielding to the browser without stalling input/paint.
+function approachObserverClearPerMarkInterestingIdle(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark-interesting-idle",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perInterestingMarkClearIdle = true;
+  return base;
+}
+
+// Defer the batched clear via scheduler.postTask({ priority: 'background' }).
+// This is the modern Prioritized Task Scheduling API (Chrome 94+) — declaring
+// background priority tells the browser this work should yield to any
+// user-blocking or user-visible task. The closest semantic match to "do this
+// when nothing important is happening" with explicit priority control.
+function approachObserverClearPerMarkInterestingPostTask(interestingPrefix) {
+  const base = makeObserverApproach(
+    "observer-clear-per-mark-interesting-posttask",
+    { type: "mark", buffered: false },
+    interestingPrefix,
+  );
+  base.perInterestingMarkClearPostTask = true;
+  return base;
+}
+
+// One-shot bulk clear: harvest interesting entries via getEntriesByType, then
+// call performance.clearMarks() with NO argument — wipes the entire page-wide
+// mark buffer in a single O(N) call. Cheap, but antisocial: clears marks
+// created by any other code on the page too.
+function approachGetEntriesClear(interestingPrefix) {
+  return {
+    name: "getEntries-clear",
+    setup() {},
+    onComplete() {
+      const all = performance.getEntriesByType("mark");
+      const interesting = [];
+      for (let i = 0; i < all.length; i++) {
+        const entry = all[i];
+        if (entry.name.startsWith(interestingPrefix)) {
+          interesting.push(entry);
+        }
+      }
+      performance.clearMarks();
+      return interesting;
+    },
+    teardown() {},
+  };
+}
+
+// Like approachGetEntries, but at harvest we ALSO call clearMarks(name) for
+// each interesting entry — clearing them by name from the engine buffer.
+// Polite cousin of getEntries-clear: removes only the entries we asserted are
+// ours, rather than nuking the page-wide buffer. Catastrophic at scale because
+// clearMarks(name) is O(buffer size) per call.
+function approachGetEntriesClearInteresting(interestingPrefix) {
+  return {
+    name: "getEntries-clear-interesting",
+    setup() {},
+    onComplete() {
+      const all = performance.getEntriesByType("mark");
+      const interesting = [];
+      for (let i = 0; i < all.length; i++) {
+        const entry = all[i];
+        if (entry.name.startsWith(interestingPrefix)) {
+          interesting.push(entry);
+          performance.clearMarks(entry.name);
+        }
+      }
+      return interesting;
+    },
+    teardown() {},
+  };
+}
+
+// Async variant of approachGetEntriesClearInteresting: harvest synchronously,
+// but defer the per-name clearMarks calls to a microtask scheduled from
+// onComplete. The harness drains microtasks before t3, so the cost still
+// counts toward harvestMs — letting us see whether deferring helps total CPU.
+function approachGetEntriesClearInterestingAsync(interestingPrefix) {
+  return {
+    name: "getEntries-clear-interesting-async",
+    setup() {},
+    onComplete() {
+      const all = performance.getEntriesByType("mark");
+      const interesting = [];
+      const toClear = [];
+      for (let i = 0; i < all.length; i++) {
+        const entry = all[i];
+        if (entry.name.startsWith(interestingPrefix)) {
+          interesting.push(entry);
+          toClear.push(entry.name);
+        }
+      }
+      queueMicrotask(() => {
+        for (let i = 0; i < toClear.length; i++) {
+          performance.clearMarks(toClear[i]);
+        }
+      });
+      return interesting;
+    },
+    teardown() {},
+  };
+}
+
+const APPROACH_FACTORIES = {
+  baseline: (cfg) => approachBaseline(),
+  getEntries: (cfg) => approachGetEntries(cfg.interestingPrefix),
+  "observer-unbuffered": (cfg) => approachObserverUnbuffered(cfg.interestingPrefix),
+  "observer-buffered": (cfg) => approachObserverBuffered(cfg.interestingPrefix),
+  "mark-and-clear-per-mark": (cfg) => approachMarkAndClearPerMark(),
+  "observer-clear-per-mark": (cfg) => approachObserverClearPerMark(cfg.interestingPrefix),
+  "observer-clear-per-mark-interesting": (cfg) => approachObserverClearPerMarkInteresting(cfg.interestingPrefix),
+  "observer-clear-per-mark-interesting-async": (cfg) => approachObserverClearPerMarkInterestingAsync(cfg.interestingPrefix),
+  "observer-clear-per-mark-interesting-async-each": (cfg) => approachObserverClearPerMarkInterestingAsyncEach(cfg.interestingPrefix),
+  "observer-clear-per-mark-interesting-task": (cfg) => approachObserverClearPerMarkInterestingTask(cfg.interestingPrefix),
+  "observer-clear-per-mark-interesting-idle": (cfg) => approachObserverClearPerMarkInterestingIdle(cfg.interestingPrefix),
+  "observer-clear-per-mark-interesting-posttask": (cfg) => approachObserverClearPerMarkInterestingPostTask(cfg.interestingPrefix),
+  "getEntries-clear": (cfg) => approachGetEntriesClear(cfg.interestingPrefix),
+  "getEntries-clear-interesting": (cfg) => approachGetEntriesClearInteresting(cfg.interestingPrefix),
+  "getEntries-clear-interesting-async": (cfg) => approachGetEntriesClearInterestingAsync(cfg.interestingPrefix),
+};
+
+// ---------- harness ----------
+
+function generateNames(count, cfg) {
+  // Pre-generate names so name-construction cost is not part of the timed loop.
+  const names = new Array(count);
+  const step = Math.max(1, Math.round(1 / cfg.interestingRate));
+  for (let i = 0; i < count; i++) {
+    names[i] = (i % step === 0)
+      ? cfg.interestingPrefix + i
+      : cfg.noisePrefix + i;
+  }
+  return names;
+}
+
+function heapUsed() {
+  if (performance.memory && typeof performance.memory.usedJSHeapSize === "number") {
+    return performance.memory.usedJSHeapSize;
+  }
+  return null;
+}
+
+function maybeGc() {
+  if (typeof globalThis.gc === "function") {
+    try { globalThis.gc(); } catch (_) {}
+  }
+}
+
+async function nextMicrotaskAndAnimationFrame() {
+  await Promise.resolve();
+  await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
+async function runOnce(approachName, markCount, cfg) {
+  const approach = APPROACH_FACTORIES[approachName](cfg);
+  const names = generateNames(markCount, cfg);
+
+  performance.clearMarks();
+  maybeGc();
+  await nextMicrotaskAndAnimationFrame();
+
+  const heapBefore = heapUsed();
+
+  const t0 = performance.now();
+  approach.setup();
+  const t1 = performance.now();
+
+  // Set by the deferred-scheduler dispatch branches (task/idle/postTask) and
+  // awaited after the second microtask checkpoint so the cost of the deferred
+  // drain is accounted for in the timing.
+  let deferredPromise = null;
+
+  if (approach.perMarkClear) {
+    for (let i = 0; i < markCount; i++) {
+      const n = names[i];
+      performance.mark(n);
+      performance.clearMarks(n);
+    }
+  } else if (approach.perInterestingMarkClear) {
+    const prefix = cfg.interestingPrefix;
+    for (let i = 0; i < markCount; i++) {
+      const n = names[i];
+      performance.mark(n);
+      if (n.startsWith(prefix)) {
+        performance.clearMarks(n);
+      }
+    }
+  } else if (approach.perInterestingMarkClearAsync) {
+    const prefix = cfg.interestingPrefix;
+    const toClear = [];
+    let scheduled = false;
+    const drain = () => {
+      for (let j = 0; j < toClear.length; j++) {
+        performance.clearMarks(toClear[j]);
+      }
+      toClear.length = 0;
+      scheduled = false;
+    };
+    for (let i = 0; i < markCount; i++) {
+      const n = names[i];
+      performance.mark(n);
+      if (n.startsWith(prefix)) {
+        toClear.push(n);
+        if (!scheduled) {
+          scheduled = true;
+          queueMicrotask(drain);
+        }
+      }
+    }
+  } else if (approach.perInterestingMarkClearAsyncEach) {
+    const prefix = cfg.interestingPrefix;
+    for (let i = 0; i < markCount; i++) {
+      const n = names[i];
+      performance.mark(n);
+      if (n.startsWith(prefix)) {
+        queueMicrotask(() => performance.clearMarks(n));
+      }
+    }
+  } else if (
+    approach.perInterestingMarkClearTask ||
+    approach.perInterestingMarkClearIdle ||
+    approach.perInterestingMarkClearPostTask
+  ) {
+    // Unified dispatch for batched-deferred schedulers (setTimeout / rIC /
+    // scheduler.postTask). Each works the same way as `-async`: collect
+    // interesting names during emission, schedule a single drain that processes
+    // the whole batch. The difference is *which* async primitive defers the drain.
+    const prefix = cfg.interestingPrefix;
+    const toClear = [];
+    let scheduled = false;
+    let resolveDeferred;
+    deferredPromise = new Promise((r) => { resolveDeferred = r; });
+    const drain = () => {
+      for (let j = 0; j < toClear.length; j++) {
+        performance.clearMarks(toClear[j]);
+      }
+      toClear.length = 0;
+      scheduled = false;
+      resolveDeferred();
+    };
+    let schedule;
+    if (approach.perInterestingMarkClearTask) {
+      schedule = (fn) => setTimeout(fn, 0);
+    } else if (approach.perInterestingMarkClearIdle) {
+      schedule = (fn) => requestIdleCallback(fn);
+    } else {
+      schedule = (fn) => scheduler.postTask(fn, { priority: "background" });
+    }
+    for (let i = 0; i < markCount; i++) {
+      const n = names[i];
+      performance.mark(n);
+      if (n.startsWith(prefix)) {
+        toClear.push(n);
+        if (!scheduled) {
+          scheduled = true;
+          schedule(drain);
+        }
+      }
+    }
+  } else {
+    for (let i = 0; i < markCount; i++) {
+      performance.mark(names[i]);
+    }
+  }
+  const t2 = performance.now();
+
+  // First deferred-work checkpoint: drains microtasks scheduled during the
+  // mark loop (e.g. async per-mark clearMarks). In real product code these
+  // would amortize into natural event-loop turns between marks, so we measure
+  // deferred work separately so the report can also show "active time"
+  // (= total - deferred), which approximates how the approach would feel
+  // when deferred work is absorbed by idle gaps rather than running on the
+  // critical path.
+  await Promise.resolve();
+  const tAfterMicrotask1 = performance.now();
+
+  const interesting = approach.onComplete();
+  const tAfterOnComplete = performance.now();
+
+  // Second deferred-work checkpoint: drains microtasks scheduled inside
+  // onComplete (e.g. getEntries-clear-interesting-async).
+  await Promise.resolve();
+  const tAfterMicrotask2 = performance.now();
+
+  // Wait for any explicitly-deferred work (setTimeout / requestIdleCallback /
+  // scheduler.postTask). Microtask-based approaches resolve their deferred
+  // promise during one of the await checkpoints above, so this await is a no-op
+  // for them. For task/idle/postTask approaches the deferred drain typically
+  // hasn't run yet, so this await is where their cost shows up.
+  if (deferredPromise) await deferredPromise;
+  const t3 = performance.now();
+
+  // harvestMs measures only the *synchronous* onComplete call (no awaits).
+  // deferredMs measures all time waiting at the three await points combined:
+  // microtask drains around onComplete + the explicit deferred Promise.
+  // markMs + harvestMs (the critical-path work) + deferredMs (off-critical-path
+  // work) = t3 - t1.
+  const harvestMs = tAfterOnComplete - tAfterMicrotask1;
+  const deferredMs = (t3 - t2) - harvestMs;
+
+  const heapAfter = heapUsed();
+  const markBufferEntries = performance.getEntriesByType("mark").length;
+
+  approach.teardown();
+  performance.clearMarks();
+
+  return {
+    setupMs: t1 - t0,
+    markMs: t2 - t1,
+    harvestMs,
+    deferredMs,
+    activeMs: (t3 - t0) - deferredMs,
+    totalMs: t3 - t0,
+    interestingCount: interesting.length,
+    heapDeltaBytes: (heapBefore != null && heapAfter != null) ? (heapAfter - heapBefore) : null,
+    markBufferEntries,
+  };
+}
+
+function summarize(values) {
+  if (values.length === 0) return null;
+  const sorted = values.slice().sort((a, b) => a - b);
+  const sum = sorted.reduce((a, b) => a + b, 0);
+  const pct = (p) => sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
+  return {
+    mean: sum / sorted.length,
+    min: sorted[0],
+    max: sorted[sorted.length - 1],
+    p50: pct(50),
+    p95: pct(95),
+  };
+}
+
+async function runCell(approachName, markCount, cfg, onProgress) {
+  // Warmup runs are not counted but ensure JIT and observer infra are primed.
+  for (let i = 0; i < cfg.warmupIterations; i++) {
+    await runOnce(approachName, markCount, cfg);
+  }
+  const runs = [];
+  for (let i = 0; i < cfg.iterations; i++) {
+    if (onProgress) onProgress(approachName, markCount, i + 1, cfg.iterations);
+    runs.push(await runOnce(approachName, markCount, cfg));
+  }
+  return {
+    approach: approachName,
+    markCount,
+    iterations: cfg.iterations,
+    setupMs: summarize(runs.map((r) => r.setupMs)),
+    markMs: summarize(runs.map((r) => r.markMs)),
+    harvestMs: summarize(runs.map((r) => r.harvestMs)),
+    deferredMs: summarize(runs.map((r) => r.deferredMs)),
+    activeMs: summarize(runs.map((r) => r.activeMs)),
+    totalMs: summarize(runs.map((r) => r.totalMs)),
+    interestingCount: runs[0].interestingCount,
+    heapDeltaBytes: summarize(runs.map((r) => r.heapDeltaBytes).filter((v) => v != null)),
+    markBufferEntries: runs[0].markBufferEntries,
+    rawRuns: runs,
+  };
+}
+
+async function runAll(cfg, onProgress) {
+  const approaches = Object.keys(APPROACH_FACTORIES);
+  const results = [];
+  for (const markCount of cfg.markCounts) {
+    for (const approachName of approaches) {
+      const cell = await runCell(approachName, markCount, cfg, onProgress);
+      results.push(cell);
+    }
+  }
+  return {
+    config: cfg,
+    userAgent: navigator.userAgent,
+    timestamp: new Date().toISOString(),
+    heapMeasurementAvailable: heapUsed() != null,
+    gcExposed: typeof globalThis.gc === "function",
+    results,
+  };
+}
+
+// ---------- rendering ----------
+
+function fmtMs(stat) {
+  if (stat == null) return "—";
+  return stat.mean.toFixed(3);
+}
+
+function fmtBytes(stat) {
+  if (stat == null || stat.mean == null) return "—";
+  const kb = stat.mean / 1024;
+  if (Math.abs(kb) < 1024) return kb.toFixed(1) + " KB";
+  return (kb / 1024).toFixed(2) + " MB";
+}
+
+function renderTable(report) {
+  // Group by markCount for easy reading.
+  const byCount = new Map();
+  for (const cell of report.results) {
+    if (!byCount.has(cell.markCount)) byCount.set(cell.markCount, []);
+    byCount.get(cell.markCount).push(cell);
+  }
+
+  let html = "";
+  for (const [count, cells] of byCount) {
+    html += `<h2>${count.toLocaleString()} marks</h2>`;
+    html += "<table>";
+    html += "<tr>" + [
+      "approach", "iters",
+      "setup mean ms", "mark mean ms", "harvest mean ms",
+      "deferred mean ms", "active mean ms", "total mean ms",
+      "mark p95 ms", "harvest p95 ms", "active p95 ms", "total p95 ms",
+      "interesting", "buffer size", "heap Δ",
+    ].map((h) => `<th>${h}</th>`).join("") + "</tr>";
+    for (const c of cells) {
+      html += "<tr>" + [
+        c.approach, c.iterations,
+        fmtMs(c.setupMs), fmtMs(c.markMs), fmtMs(c.harvestMs),
+        fmtMs(c.deferredMs), fmtMs(c.activeMs), fmtMs(c.totalMs),
+        c.markMs ? c.markMs.p95.toFixed(3) : "—",
+        c.harvestMs ? c.harvestMs.p95.toFixed(3) : "—",
+        c.activeMs ? c.activeMs.p95.toFixed(3) : "—",
+        c.totalMs ? c.totalMs.p95.toFixed(3) : "—",
+        c.interestingCount.toLocaleString(),
+        c.markBufferEntries.toLocaleString(),
+        fmtBytes(c.heapDeltaBytes),
+      ].map((v) => `<td>${v}</td>`).join("") + "</tr>";
+    }
+    html += "</table>";
+  }
+  return html;
+}
+
+// ---------- driver ----------
+
+async function main(cfg) {
+  const status = document.getElementById("status");
+  const out = document.getElementById("out");
+  status.textContent = "Running...";
+  const onProgress = (approach, markCount, i, total) => {
+    status.textContent = `Running ${approach} @ ${markCount.toLocaleString()} marks (${i}/${total})`;
+  };
+  const report = await runAll(cfg, onProgress);
+  status.textContent = "Done.";
+  out.innerHTML = renderTable(report) + "<h2>Raw report (JSON)</h2><pre id=\"json\"></pre>";
+  document.getElementById("json").textContent = JSON.stringify(report, null, 2);
+  // Expose for Playwright harvester.
+  window.__benchmarkReport = report;
+  return report;
+}
+
+document.getElementById("run").addEventListener("click", () => {
+  main(DEFAULT_CONFIG);
+});
+
+// Allow Playwright (or anything) to invoke programmatically with overrides.
+window.__runBenchmarks = (overrides) => main({ ...DEFAULT_CONFIG, ...(overrides || {}) });
+</script>
+</body>
+</html>
